@@ -36,8 +36,12 @@ python3 scripts/crm.py due > /tmp/due.json && cat /tmp/due.json
 
 - If `crm/settings.json` has `"paused": true`: do nothing except step 7 (summary says "paused").
 - Confirm the Gmail connection is the sending account in `settings.sending_account`
-  (search `in:sent` and look at the From). If it is a different account, send nothing, and
-  put that first in the summary.
+  (search `in:sent` and look at the From). If it is a different account, create no drafts and
+  send nothing except the summary (step 7), and put "Gmail is connected to the wrong account"
+  first in it. Prospecting and site building still run.
+- Gmail labels `AZCP/Handled` and `AZCP/Needs-Daniel` must exist (`list_labels`; create them if missing).
+- If `docs/CLAUDE-SALES-AUTOPILOT.md` or `scripts/crm.py` is missing on Main1, the setup PR isn't merged
+  yet: do nothing and send no email.
 - Current time in Arizona decides what you may send (step 5). Arizona has no DST: UTC-7.
 
 `due.json` lists the work: `find_email`, `build_site`, `check_site`, `first_email`,

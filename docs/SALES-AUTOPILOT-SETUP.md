@@ -50,7 +50,13 @@ fail the licence gate and land on the call list instead of getting a demo. Refre
 (see docs/AUTOPILOT.md, "What stays human") and update `data/buildable-tucson.csv` with new
 licensees, at least monthly.
 
-## 6. Day to day
+## 6. Gmail connection
+
+The Gmail connector in Claude must be signed in as **azcontractorpro@gmail.com** (the sending
+account in `crm/settings.json`). If it's another account, the autopilot builds sites but sends
+and drafts nothing, and says so in its summary.
+
+## 7. Day to day
 
 - **Gmail → Drafts:** Claude's emails wait there. Edit if you want, hit Send. Delete = "don't
   email this one". After 20 sent, `crm/settings.json` flips to `"mode": "auto"` by itself.
@@ -69,4 +75,4 @@ licensees, at least monthly.
   a Google Workspace mailbox on azcontractorpro.net with SPF/DKIM/DMARC before scaling.
 - ROC data has phone numbers but no emails, so many contractor leads end up on the call list.
   Inbound demo requests and ads still bring emails in directly.
-- Claude replies on its run schedule (8am, 12pm and 4pm Arizona), not instantly.
+- Claude replies on its run schedule (about 10:40am, 1:40pm and 4:40pm Arizona, Mon–Sat), not instantly.
