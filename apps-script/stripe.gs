@@ -11,6 +11,7 @@
  *   kind=cancel_scheduled   will cancel at period end             → email + row
  *   kind=canceled           subscription ended                    → email + row
  *   kind=contractor_payment a homeowner paid a contractor client  → row only
+ *   kind=billing_note       prepaid last month used/reversed ($25 tier) → email + row
  *
  * Script property STRIPE_ROUTER_KEY (recommended): set it to the same value as
  * ROUTER_KEY on the Netlify backend. The /exec URL is public, so without it
@@ -28,6 +29,7 @@ function handleStripeEvent(body) {
   var detail = '';
   if (kind === 'payment_failed') detail = 'attempt ' + clean(body.attempt) + (body.next_attempt ? ', retry ' + clean(body.next_attempt) : ', no more retries');
   if (kind === 'plan_changed') detail = clean(body.from_tier) + ' → ' + clean(body.tier);
+  if (body.note) detail = (detail ? detail + ' · ' : '') + clean(body.note);
   if (kind === 'contractor_payment') detail = clean(body.reference) + ' (' + clean(body.payment_status) + ')';
 
   var row = [nowIso(), kind, clean(body.client_id), clean(body.business_name || body.name),
@@ -50,7 +52,9 @@ function handleStripeEvent(body) {
 
   // Autopilot: stop the demo follow-ups, switch the Registry row to active,
   // and email the buyer their setup link (autopilot.gs).
-  if (kind === 'new_customer') {
+  // Outreach buyers from Google Maps (not contractors) are onboarded by the Claude
+  // sales autopilot over email; the ROC-based setup sheet would confuse them.
+  if (kind === 'new_customer' && clean(body.outreach_source) !== 'maps') {
     try { autopilotOnPaid(body); } catch (err) { console.error('autopilotOnPaid failed: ' + err); }
   }
 
@@ -59,7 +63,8 @@ function handleStripeEvent(body) {
     payment_failed: '⚠️ Payment failed — ' + (clean(body.business_name) || clean(body.email) || clean(body.client_id)),
     plan_changed: 'Plan changed — ' + (clean(body.business_name) || clean(body.client_id)) + ' (' + detail + ')',
     cancel_scheduled: 'Cancellation scheduled — ' + (clean(body.business_name) || clean(body.email) || clean(body.client_id)),
-    canceled: 'Subscription ended — ' + (clean(body.business_name) || clean(body.email) || clean(body.client_id))
+    canceled: 'Subscription ended — ' + (clean(body.business_name) || clean(body.email) || clean(body.client_id)),
+    billing_note: 'Billing note — ' + (clean(body.business_name) || clean(body.client_id) || clean(body.subscription_id))
   };
   var to = props().getProperty('ADMIN_EMAIL');
   if (to && subjects[kind]) {

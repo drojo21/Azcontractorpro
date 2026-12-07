@@ -1,0 +1,33 @@
+{
+  "_comment": "Read by scripts/crm.py and the Claude sales autopilot (docs/CLAUDE-SALES-AUTOPILOT.md). Edit freely; changes apply on the next run.",
+  "mode": "approve",
+  "approve_until": 20,
+  "auto_switch": true,
+  "approved_sends": 0,
+  "paused": false,
+  "daily_new_outreach_cap": 12,
+  "follow_up_days": [3, 7],
+  "marketing_pitch_after_days": 30,
+  "roc_import_per_day": 15,
+  "roc_csv": "data/buildable-tucson.csv",
+  "maps_queries": [
+    "landscaping company Tucson AZ",
+    "handyman Tucson AZ",
+    "house cleaning service Tucson AZ",
+    "auto repair shop Tucson AZ",
+    "hair salon Tucson AZ",
+    "taqueria Tucson AZ",
+    "pool service Tucson AZ",
+    "mobile mechanic Tucson AZ"
+  ],
+  "maps_new_per_day": 10,
+  "from_name": "Daniel Rojo",
+  "business_name": "AZ Contractor Pro",
+  "phone": "520-461-3937",
+  "website": "https://azcontractorpro.net",
+  "mailing_address": "AZ Contractor Pro, 7090 N Oracle Rd, Ste 178 #3011, Tucson, AZ 85704",
+  "daniel_email": "azcontractorpro@gmail.com",
+  "sending_account": "azcontractorpro@gmail.com",
+  "send_hours_phoenix": [8, 17],
+  "send_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+}

@@ -1,0 +1,1 @@
+# One email per line. Anyone here is never emailed again. Added by: crm.py optout <email>
