@@ -257,13 +257,16 @@ def build(client_path: Path, out: Path, tier: str | None = None, base_url: str =
     checkout_on = bool(stripe_cfg.get("checkout_enabled") and backend)
     pricing = cfg.get("pricing") or {}
     offers = []
-    for key in ("starter", "pro", "kit"):
+    # Starter is left off on purpose: the $25 Website is the same product at the door price.
+    for key in ("basic", "pro", "kit"):
         tier_info = pricing.get(key) or {}
         href = (f"{backend}/api/checkout?tier={key}&client={quote(c['client_id'])}"
                 if checkout_on else f"{sales}/#pricing")
         offers.append({"key": key, "name": tier_info.get("name", key.title()),
                        "setup": tier_info.get("setup", ""), "monthly": tier_info.get("monthly", ""),
                        "blurb": tier_info.get("blurb", ""),
+                       "price_line": tier_info.get("price_line", ""),
+                       "hot": key == cfg.get("featured_tier", "pro"),
                        "href": href, "buy": checkout_on})
 
     # "Make a payment" section: only once the contractor finished Stripe onboarding

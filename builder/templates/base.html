@@ -289,14 +289,15 @@ footer ul{list-style:none}footer li{margin-bottom:.35rem}
   <div class="wrap">
     <p class="eyebrow">Like what you see?</p>
     <h2>Keep this site. Put it on your own domain.</h2>
-    <p class="lead">This page was built from your ROC record in a day. Pick a package and we connect your domain, wire the quote form to your phone and inbox, add your photos, and hand you a claim link so the site is yours. Cancel any time and keep the files.</p>
+    <p class="lead">This page was built from your ROC record in a day. Keep it for $25 a month: we connect your domain, wire the quote form to your phone and inbox, add your photos, and hand you a claim link so the site is yours. Cancel any time and keep the files.</p>
+    <p class="lead">The website is step one. When you're ready, we take your marketing off your plate too: Facebook and Instagram posts, ads, and your Google Business Profile.</p>
     <div class="offers">
       {% for o in offers %}
-      <div class="offer{% if o.key == 'pro' %} hot{% endif %}">
+      <div class="offer{% if o.hot %} hot{% endif %}">
         <h3>{{ o.name }}</h3>
-        <div class="price">{{ o.setup }}<small>setup, then {{ o.monthly }}</small></div>
+        <div class="price">{{ o.setup }}<small>{% if o.price_line %}{{ o.price_line }}{% else %}setup, then {{ o.monthly }}{% endif %}</small></div>
         <p>{{ o.blurb }}</p>
-        <a class="btn{% if o.key != 'pro' %} alt{% endif %}" href="{{ o.href }}" rel="noopener"{% if o.buy %} target="_blank"{% endif %}>{% if o.buy %}Get {{ o.name }}{% else %}See {{ o.name }} details{% endif %}</a>
+        <a class="btn{% if not o.hot %} alt{% endif %}" href="{{ o.href }}" rel="noopener"{% if o.buy %} target="_blank"{% endif %}>{% if o.buy %}Get {{ o.name }}{% else %}See {{ o.name }} details{% endif %}</a>
       </div>
       {% endfor %}
     </div>

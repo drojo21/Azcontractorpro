@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  Starting point for a Claude-built site for a NON-contractor business (Google Maps lead).
+  Copy to sites/<lead id>/index.html and replace every {{…}}. Rules (publish_custom.py enforces some):
+    * Only facts we actually have: name, category, city, phone, address, maps link. Never invent
+      reviews, years in business, awards, prices, staff names, licences or certifications.
+    * Write services/about copy as general, true-for-the-category statements and say so plainly
+      ("Tell us what to change and we'll update it.") — the owner edits it once they keep it.
+    * Unpaid demo: keep the noindex meta, the demo ribbon and the #keep section with the $25 link
+      from `python3 scripts/crm.py checkout-url <id>`. After payment: remove all three.
+    * One file, inline CSS, no external scripts, no tracking. System fonts.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{BUSINESS}} | {{CATEGORY}} in {{CITY}}, AZ</title>
+<meta name="description" content="{{BUSINESS}}: {{CATEGORY_LOWER}} in {{CITY}}, Arizona. Call {{PHONE}}.">
+<meta name="robots" content="noindex, nofollow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"{{BUSINESS}}","telephone":"{{PHONE_E164}}",
+ "address":{"@type":"PostalAddress","streetAddress":"{{STREET}}","addressLocality":"{{CITY}}","addressRegion":"AZ","postalCode":"{{ZIP}}","addressCountry":"US"},
+ "areaServed":"{{CITY}}, AZ"}
+</script>
+<style>
+:root{--ink:#16181c;--muted:#5c6068;--bg:#fbfaf7;--accent:{{ACCENT_HEX}};--accent-ink:#fff;--line:#e4e1da}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.ribbon{background:#16181c;color:#fff;font-size:14px;text-align:center;padding:8px 12px}.ribbon a{color:#F2A900;font-weight:700}
+header{padding:18px 0;border-bottom:1px solid var(--line);background:#fff}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.01em}.call{background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:8px;white-space:nowrap}
+.hero{padding:72px 0 56px}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+.hero p{font-size:19px;color:var(--muted);max-width:620px;margin:0 0 24px}.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 20px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+section{padding:56px 0;border-top:1px solid var(--line)}h2{font-size:30px;margin:0 0 18px;letter-spacing:-.01em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;color:var(--muted)}
+.info{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.info dt{font-weight:700}.info dd{margin:0 0 14px;color:var(--muted)}
+.keep{background:#16181c;color:#fff}.keep .lead{color:#c9ccd2;max-width:680px}.keep .price{font-size:40px;font-weight:800}.keep small{display:block;color:#c9ccd2;font-size:15px}
+.keep .btn{background:#F2A900;border-color:#F2A900;color:#16181c;margin-top:16px}.fine{font-size:13px;color:#8c929c;margin-top:18px}
+footer{padding:28px 0;color:var(--muted);font-size:14px}
+.mcall{position:fixed;left:12px;right:12px;bottom:12px;display:none;text-align:center;background:var(--accent);color:var(--accent-ink);padding:14px;border-radius:10px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+@media (max-width:640px){.mcall{display:block}footer{padding-bottom:90px}header .call{display:none}}
+</style>
+</head>
+<body>
+<div class="ribbon">Free preview built for {{BUSINESS}}. <a href="#keep">Keep it for $25/month</a></div>
+
+<header><div class="wrap"><div class="brand">{{BUSINESS}}</div><a class="call" href="tel:{{PHONE_E164}}">Call {{PHONE}}</a></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <h1>{{HEADLINE}}</h1>
+  <p>{{SUBHEAD}}</p>
+  <div class="btns"><a class="btn primary" href="tel:{{PHONE_E164}}">Call {{PHONE}}</a><a class="btn" href="{{MAPS_URL}}" rel="noopener">Get directions</a></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <h2>What we do</h2>
+  <div class="grid">
+    <!-- 3–6 cards. General, true-for-the-category services only. -->
+    <div class="card"><h3>{{SERVICE_1}}</h3><p>{{SERVICE_1_TEXT}}</p></div>
+    <div class="card"><h3>{{SERVICE_2}}</h3><p>{{SERVICE_2_TEXT}}</p></div>
+    <div class="card"><h3>{{SERVICE_3}}</h3><p>{{SERVICE_3_TEXT}}</p></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>About {{BUSINESS}}</h2>
+  <p>{{ABOUT}}</p>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Visit or call</h2>
+  <dl class="info">
+    <div><dt>Phone</dt><dd><a href="tel:{{PHONE_E164}}">{{PHONE}}</a></dd></div>
+    <div><dt>Address</dt><dd>{{ADDRESS}}<br><a href="{{MAPS_URL}}" rel="noopener">Open in Google Maps</a></dd></div>
+    <div><dt>Hours</dt><dd>Call ahead for today's hours.</dd></div>
+  </dl>
+</div></section>
+
+<!-- DEMO ONLY: delete this whole section after they pay. -->
+<section class="keep" id="keep"><div class="wrap">
+  <p style="text-transform:uppercase;letter-spacing:2px;color:#F2A900;font-weight:700;font-size:13px">Like it?</p>
+  <h2>Keep this website for $25 a month.</h2>
+  <p class="lead">We put it on your own domain, add your photos and hours, and change any wording you want. Pay your first and last month to start ($50), then $25 a month. Cancel any time.</p>
+  <div class="price">$25<span style="font-size:20px">/mo</span><small>first + last month at signup</small></div>
+  <a class="btn" href="{{CHECKOUT_URL}}" rel="noopener">Keep my website</a>
+  <p class="lead" style="margin-top:28px">The website is step one. When you're ready, we can take your marketing off your plate too: Facebook and Instagram posts, ads and your Google Business Profile.</p>
+  <p class="fine">Questions? Reply to the email that brought you here or call AZ Contractor Pro at 520-461-3937. This preview isn't public: search engines are told not to list it.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">© {{YEAR}} {{BUSINESS}} · {{CITY}}, Arizona</div></footer>
+<a class="mcall" href="tel:{{PHONE_E164}}">📞 Call {{PHONE}}</a>
+</body>
+</html>
