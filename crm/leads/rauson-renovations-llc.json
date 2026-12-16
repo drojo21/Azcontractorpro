@@ -1,0 +1,37 @@
+{
+  "id": "rauson-renovations-llc",
+  "source": "roc",
+  "business_name": "RAUSON RENOVATIONS LLC",
+  "category": "general",
+  "city": "Corona de Tucson",
+  "state": "AZ",
+  "phone": "(253) 377-3413",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Kevin",
+  "roc_number": "362985",
+  "license_class": "KB-2",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-16T21:36:07+00:00",
+  "updated_at": "2026-12-16T21:36:07+00:00",
+  "history": [
+    {
+      "at": "2026-12-16T21:36:07+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}

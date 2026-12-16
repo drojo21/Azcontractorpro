@@ -1,0 +1,37 @@
+{
+  "id": "honestly-hvac-llc",
+  "source": "roc",
+  "business_name": "Honestly HVAC LLC",
+  "category": "hvac",
+  "city": "TUCSON",
+  "state": "AZ",
+  "phone": "(520) 820-5422",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "James",
+  "roc_number": "362811",
+  "license_class": "CR-39",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-16T21:36:07+00:00",
+  "updated_at": "2026-12-16T21:36:07+00:00",
+  "history": [
+    {
+      "at": "2026-12-16T21:36:07+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}
