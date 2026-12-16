@@ -21,6 +21,10 @@ const stripe = new Stripe(key);
 
 // Mirrors config/acp.json → pricing. Amounts in cents.
 const TIERS = {
+  // The $25 foot-in-the-door site. "setup" here is the prepaid LAST month, not a fee:
+  // checkout charges first + last month ($50) and the last month is spent at cancellation.
+  basic: { name: 'Website — $25/mo', setup: 2500, monthly: 2500, setupNickname: 'Basic last month (prepaid)',
+    description: 'One-page website for your business, hosting, SSL and a contact form to your inbox. First and last month paid at signup.' },
   starter: { name: 'Starter Website', setup: 49700, monthly: 4900,
     description: 'One-page contractor website on your domain, lead form wired to your inbox, schema markup, hosting and SSL.' },
   pro: { name: 'Pro Website', setup: 99700, monthly: 9900,
@@ -50,7 +54,8 @@ async function ensurePrice(tier, kind, amount) {
     ...(kind === 'monthly' ? { recurring: { interval: 'month' } } : {}),
     lookup_key: lookup,
     transfer_lookup_key: true,
-    nickname: `${tier[0].toUpperCase()}${tier.slice(1)} ${kind === 'setup' ? 'setup (one-time)' : 'monthly'}`,
+    nickname: kind === 'setup' && TIERS[tier].setupNickname ? TIERS[tier].setupNickname
+      : `${tier[0].toUpperCase()}${tier.slice(1)} ${kind === 'setup' ? 'setup (one-time)' : 'monthly'}`,
     metadata: { tier, kind },
   });
   return { price, action: existing ? 'replaced' : 'created' };

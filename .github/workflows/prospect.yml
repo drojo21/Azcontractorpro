@@ -1,0 +1,59 @@
+name: Prospect (daily lead pull)
+
+# Fills crm/leads/ for the Claude sales autopilot:
+#   * newly licensed contractors from the ROC roster (no website, Tucson first)
+#   * Tucson businesses on Google Maps with no website (needs GOOGLE_PLACES_KEY)
+#   * the call list (leads with a phone but no findable email) for Daniel
+# Runs before the autopilot's first daily run (6:05am Arizona).
+
+on:
+  schedule:
+    - cron: "5 13 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: crm
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  prospect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ROC roster → leads
+        run: |
+          N=$(python3 -c "import json;print(json.load(open('crm/settings.json')).get('roc_import_per_day',15))")
+          CSV=$(python3 -c "import json;print(json.load(open('crm/settings.json')).get('roc_csv','data/buildable-tucson.csv'))")
+          python3 scripts/crm.py --by prospect.yml import-roc --csv "$CSV" --limit "$N"
+
+      - name: Google Maps (no-website businesses) → leads
+        env:
+          GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+        run: python3 scripts/maps_leads.py
+
+      - name: Sites that finished deploying, call list, sanity check
+        run: |
+          python3 scripts/crm.py --by prospect.yml sync-sites
+          python3 scripts/crm.py call-list
+          python3 scripts/crm.py validate
+
+      - name: Commit
+        run: |
+          git config user.name "acp-bot"
+          git config user.email "acp-bot@users.noreply.github.com"
+          git add crm
+          git diff --cached --quiet && exit 0
+          git commit -m "crm: daily prospecting [skip ci]"
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin "${GITHUB_REF_NAME:-Main1}" || { git rebase --abort; exit 1; }
+            sleep $((i * 3))
+          done
+          exit 1

@@ -24,6 +24,7 @@
 import { getClient } from '../../lib/store.js';
 import {
   stripe, tierPrices, TIERS, TIER_NAMES, CLIENT_ID_RE, salesUrl, safeReturnUrl, html, esc,
+  PREPAID_LAST_MONTH_TIERS,
 } from '../../lib/stripe.js';
 
 export default async (req) => {
@@ -62,7 +63,10 @@ export default async (req) => {
     // The sales page promises "pay setup now; monthly begins when the site goes live".
     // The setup fee (a one-time price) is charged at checkout; the monthly starts after
     // this many days. 0 = charge the first month today too.
-    const delayDays = Math.max(0, Math.min(90, Number(process.env.MONTHLY_START_DELAY_DAYS ?? 14) || 0));
+    // The $25 site charges first + last month today, so it never gets a delayed start.
+    const prepaid = PREPAID_LAST_MONTH_TIERS.has(tier);
+    const delayDays = prepaid ? 0
+      : Math.max(0, Math.min(90, Number(process.env.MONTHLY_START_DELAY_DAYS ?? 14) || 0));
     const firstMonth = delayDays
       ? `Your ${TIER_NAMES[tier]} monthly plan starts ${delayDays} days from today, after your site is live.`
       : 'Your first month is included in today\'s charge.';
@@ -88,7 +92,9 @@ export default async (req) => {
       phone_number_collection: { enabled: true },
       custom_text: {
         submit: {
-          message: `Today you pay the one-time ${TIER_NAMES[tier]} setup fee. ${firstMonth} Cancel the monthly any time from the link in your receipt.`,
+          message: prepaid
+            ? `Today you pay your first month and your last month ($${(monthly.unit_amount / 100).toFixed(0)} each). After that it is $${(monthly.unit_amount / 100).toFixed(0)}/month. When you cancel, your prepaid last month is used, so your final month costs nothing. Cancel any time from the link in your receipt.`
+            : `Today you pay the one-time ${TIER_NAMES[tier]} setup fee. ${firstMonth} Cancel the monthly any time from the link in your receipt.`,
         },
       },
       success_url: `${sales}/thanks.html?session_id={CHECKOUT_SESSION_ID}`,

@@ -26,8 +26,18 @@ import Stripe from 'stripe';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 
-export const TIERS = ['starter', 'pro', 'kit'];
-export const TIER_NAMES = { starter: 'Starter', pro: 'Pro', kit: 'Full Marketing Kit' };
+export const TIERS = ['basic', 'starter', 'pro', 'kit'];
+export const TIER_NAMES = { basic: 'Website', starter: 'Starter', pro: 'Pro', kit: 'Full Marketing Kit' };
+
+/**
+ * basic = the $25/mo "foot in the door" website. Its one-time price (lookup key
+ * acp_basic_setup) is NOT a setup fee: it is the customer's LAST month, paid up
+ * front. Checkout charges first month + last month today ($50). When the
+ * customer cancels, stripe-webhook.js spends that prepaid month: it moves the
+ * end date out one period and credits the customer's balance so the final
+ * invoice is $0. See applyPrepaidLastMonth().
+ */
+export const PREPAID_LAST_MONTH_TIERS = new Set(['basic']);
 
 let _stripe = null;
 
@@ -70,7 +80,7 @@ export async function tierPrices(tier) {
 
 /** acp_pro_monthly → "pro". Used to work out the tier after a portal plan change. */
 export function tierFromLookupKey(key) {
-  const m = /^acp_(starter|pro|kit)_(setup|monthly)$/.exec(key || '');
+  const m = /^acp_(basic|starter|pro|kit)_(setup|monthly)$/.exec(key || '');
   return m ? m[1] : null;
 }
 

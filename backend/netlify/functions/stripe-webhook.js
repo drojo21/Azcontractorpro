@@ -29,8 +29,10 @@
 import { patchClient } from '../../lib/store.js';
 import {
   stripe, getBilling, putBilling, seenEvent, notifyRouter, tierFromLookupKey, TIER_NAMES, salesUrl,
+  PREPAID_LAST_MONTH_TIERS, tierPrices,
 } from '../../lib/stripe.js';
 import { promoteInRepo } from '../../lib/promote.js';
+import { markLeadPaid } from '../../lib/crm.js';
 
 const ok = (extra = {}) => new Response(JSON.stringify({ received: true, ...extra }), {
   status: 200, headers: { 'Content-Type': 'application/json' },
@@ -143,9 +145,28 @@ async function onCheckoutCompleted(event) {
     }
   }
 
+  // Outreach leads (crm/leads/<id>.json) get marked paid so the Claude sales
+  // autopilot stops following up and starts onboarding on its next run.
+  let lead = { marked: false, reason: 'no client id' };
+  if (clientId) {
+    try {
+      lead = await markLeadPaid(clientId, {
+        tier, amount: (s.amount_total || 0) / 100, email: rec?.email, name: rec?.name, phone: rec?.phone,
+        customer_id: rec?.customer_id, subscription_id: subId,
+      });
+    } catch (err) {
+      lead = { marked: false, reason: err.message };
+      console.error('[stripe-webhook] crm mark failed:', clientId, err.message);
+    }
+  }
+
   await notifyRouter({
     action: 'stripe_event',
     kind: 'new_customer',
+    outreach_lead: lead.marked,
+    // 'maps' = a non-contractor business; Claude onboards those by email, the
+    // ROC-based setup sheet does not fit them (apps-script/stripe.gs skips it).
+    outreach_source: lead.source || '',
     client_id: clientId,
     tier,
     tier_name: TIER_NAMES[tier] || tier,
@@ -192,6 +213,68 @@ async function onInvoice(event, paid) {
   }
 }
 
+/* ------------------------------------------------ prepaid last month ($25 tier) */
+
+const periodEnd = (sub) => sub?.items?.data?.[0]?.current_period_end || sub?.current_period_end || null;
+
+/** Same day-of-month one month later (clamped: Jan 31 → Feb 28), in unix seconds. */
+export function addOneMonth(unix) {
+  const d = new Date(unix * 1000);
+  const day = d.getUTCDate();
+  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1,
+    d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()));
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+  t.setUTCDate(Math.min(day, last));
+  return Math.floor(t.getTime() / 1000);
+}
+
+/**
+ * The customer paid their last month at signup. When they cancel (portal →
+ * "cancel at end of period"), spend it: keep the site up one more period and
+ * put the prepaid amount on their balance so that period's invoice is $0.
+ * If they then un-cancel, take the credit back (it was for a final month that
+ * is no longer final). Idempotent through the billing store + idempotency keys.
+ *
+ * @returns {Promise<string|null>} what happened, for the notification, or null.
+ */
+export async function applyPrepaidLastMonth(sub, tier) {
+  if (!PREPAID_LAST_MONTH_TIERS.has(tier)) return null;
+  const flagKey = `lastmonth:${sub.id}`;
+  const flag = await getBilling(flagKey);
+  const customer = typeof sub.customer === 'string' ? sub.customer : sub.customer?.id;
+
+  // Cancel requested and the prepaid month not used yet → use it.
+  if (sub.cancel_at_period_end && !flag?.applied && sub.status !== 'canceled') {
+    const end = periodEnd(sub);
+    if (!end || !customer) return 'prepaid last month NOT applied (no period end/customer on the event) — check Stripe';
+    const { monthly } = await tierPrices(tier);
+    const newEnd = addOneMonth(end);
+    await stripe().subscriptions.update(sub.id, { cancel_at: newEnd, proration_behavior: 'none' });
+    await stripe().customers.createBalanceTransaction(customer, {
+      amount: -monthly.unit_amount,
+      currency: monthly.currency || 'usd',
+      description: 'Prepaid last month (paid at signup)',
+      metadata: { subscription_id: sub.id, reason: 'prepaid_last_month' },
+    }, { idempotencyKey: `lastmonth-credit-${sub.id}-${flag?.reversals || 0}` });
+    await putBilling(flagKey, { applied: true, ends_at: new Date(newEnd * 1000).toISOString(), reversals: flag?.reversals || 0 });
+    return `prepaid last month applied: site stays up until ${new Date(newEnd * 1000).toISOString().slice(0, 10)}, final invoice $0`;
+  }
+
+  // They changed their mind after we applied it → reverse the credit.
+  if (flag?.applied && !sub.cancel_at && !sub.cancel_at_period_end && sub.status === 'active') {
+    const { monthly } = await tierPrices(tier);
+    await stripe().customers.createBalanceTransaction(customer, {
+      amount: monthly.unit_amount,
+      currency: monthly.currency || 'usd',
+      description: 'Cancellation withdrawn — prepaid last month credit returned to "held"',
+      metadata: { subscription_id: sub.id, reason: 'prepaid_last_month_reversed' },
+    }, { idempotencyKey: `lastmonth-reverse-${sub.id}-${flag.reversals || 0}` });
+    await putBilling(flagKey, { applied: false, reversals: (flag.reversals || 0) + 1 });
+    return 'cancellation withdrawn: prepaid last month credit reversed (still owed to them at their next cancel)';
+  }
+  return null;
+}
+
 async function onSubscription(event, deleted) {
   const sub = event.data.object;
   const prev = (await getBilling(`sub:${sub.id}`)) || {};
@@ -205,6 +288,20 @@ async function onSubscription(event, deleted) {
   });
   const tierChanged = prev.tier && tier && prev.tier !== tier;
   const cancelNew = sub.cancel_at_period_end && !prev.cancel_at_period_end;
+
+  let lastMonth = null;
+  if (!deleted) {
+    try {
+      lastMonth = await applyPrepaidLastMonth(sub, tier);
+    } catch (err) {
+      lastMonth = `prepaid last month FAILED: ${err.message} — apply a $25 credit by hand in Stripe`;
+      console.error('[stripe-webhook] last month:', sub.id, err.message);
+    }
+  } else if (PREPAID_LAST_MONTH_TIERS.has(tier)) {
+    const flag = await getBilling(`lastmonth:${sub.id}`);
+    if (!flag?.applied) lastMonth = 'ended without using the prepaid last month — refund $25 by hand in Stripe if owed';
+  }
+
   if (deleted || tierChanged || cancelNew) {
     await notifyRouter({
       action: 'stripe_event',
@@ -215,6 +312,16 @@ async function onSubscription(event, deleted) {
       from_tier: prev.tier || '',
       tier: tier || '',
       subscription_id: sub.id,
+      note: lastMonth || '',
+    });
+  } else if (lastMonth) {
+    await notifyRouter({
+      action: 'stripe_event',
+      kind: 'billing_note',
+      client_id: rec?.client_id || '',
+      business_name: rec?.business_name || '',
+      subscription_id: sub.id,
+      note: lastMonth,
     });
   }
 }

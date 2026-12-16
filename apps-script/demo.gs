@@ -259,10 +259,10 @@ function checkoutLinks(clientId) {
     return backend + '/api/checkout?tier=' + tier + (clientId ? '&client=' + encodeURIComponent(clientId) : '');
   }
   return [
-    { key: 'starter', name: 'Starter', setup: '$497', monthly: '$49/mo', href: link('starter'),
-      blurb: 'This page on your own domain, quote form wired to your inbox.' },
+    { key: 'basic', name: 'Website', setup: '$25/mo', line: 'first + last month at signup, then $25/mo', href: link('basic'),
+      blurb: 'This site on your own domain, quote form to your phone and inbox. Step one: then we can run your marketing.', hot: true },
     { key: 'pro', name: 'Pro', setup: '$997', monthly: '$99/mo', href: link('pro'),
-      blurb: 'Service pages, service-area pages, photo gallery, reviews page, edit it yourself.', hot: true },
+      blurb: 'Service pages, service-area pages, photo gallery, reviews page, edit it yourself.' },
     { key: 'kit', name: 'Full Marketing Kit', setup: '$1,997', monthly: '$199/mo', href: link('kit'),
       blurb: 'Pro plus intro video, SMS lead alerts, Facebook ads and Google Business Profile setup.' }
   ];
@@ -284,7 +284,7 @@ function sendDemoEmail(row, url, claimUrl) {
       '<tr><td style="padding:16px 14px;font-family:Arial,Helvetica,sans-serif;text-align:center">' +
       '<div style="font-size:18px;font-weight:bold;color:#16181C">' + esc(o.name) + '</div>' +
       '<div style="font-size:26px;font-weight:bold;color:#16181C;margin:6px 0 2px">' + esc(o.setup) + '</div>' +
-      '<div style="font-size:13px;color:#5C6068;margin-bottom:10px">setup, then ' + esc(o.monthly) + '</div>' +
+      '<div style="font-size:13px;color:#5C6068;margin-bottom:10px">' + (o.line ? esc(o.line) : 'setup, then ' + esc(o.monthly)) + '</div>' +
       '<div style="font-size:13px;color:#5C6068;line-height:1.4;margin-bottom:14px">' + esc(o.blurb) + '</div>' +
       '<a href="' + esc(o.href) + '" style="display:inline-block;background:' + bg + ';color:' + fg +
       ';text-decoration:none;font-weight:bold;font-size:14px;padding:12px 18px;border-radius:6px">' +
@@ -303,8 +303,8 @@ function sendDemoEmail(row, url, claimUrl) {
     '<p style="font-size:14px;color:#5C6068;line-height:1.5;margin:0 0 8px">Link: <a href="' + esc(url) + '" style="color:#16181C">' + esc(url) + '</a></p>' +
     '</td></tr>' +
     '<tr><td style="padding:8px 28px 0">' +
-    '<h2 style="font-size:20px;margin:16px 0 6px">Keep it. Pick a package.</h2>' +
-    '<p style="font-size:14px;color:#5C6068;line-height:1.5;margin:0 0 12px">One-time setup, flat monthly, cancel any time and keep the files. Every package puts the site on your own domain and wires the quote form to your phone and inbox.</p>' +
+    '<h2 style="font-size:20px;margin:16px 0 6px">Keep it for $25 a month.</h2>' +
+    '<p style="font-size:14px;color:#5C6068;line-height:1.5;margin:0 0 12px">Cancel any time and keep the files. Every package puts the site on your own domain and wires the quote form to your phone and inbox. The website is step one: when you\'re ready, we can run your marketing too (Facebook and Instagram posts, ads, Google Business Profile).</p>' +
     '</td></tr>' +
     '<tr><td style="padding:0 22px 8px"><table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"><tr>' +
     offers.map(btn).join('') +
@@ -318,8 +318,8 @@ function sendDemoEmail(row, url, claimUrl) {
   var text = [
     first + ', your website is live.',
     '', 'We built a site for ' + biz + ' from your ROC record: ' + url,
-    '', 'Keep it — pick a package (one-time setup, flat monthly, cancel any time):'
-  ].concat(offers.map(function (o) { return '  ' + o.name + ' — ' + o.setup + ' setup, then ' + o.monthly + ': ' + o.href; }))
+    '', 'Keep it for $25/month (first + last month at signup), or pick a bigger package. Cancel any time:'
+  ].concat(offers.map(function (o) { return '  ' + o.name + ' — ' + o.setup + (o.line ? ' (' + o.line + ')' : ' setup, then ' + o.monthly) + ': ' + o.href; }))
    .concat(claimUrl ? ['', 'Claim the site into your own account: ' + claimUrl] : [])
    .concat(['', 'Full feature list: ' + sales + '/#features', 'Reply to this email with questions.']).join('\n');
 

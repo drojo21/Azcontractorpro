@@ -10,6 +10,13 @@
     "customer_portal_url": "https://billing.stripe.com/p/login/28EaEX2E97Yj8dV2OqdZ600"
   },
   "pricing": {
+    "basic": {
+      "name": "Website",
+      "setup": "$25/mo",
+      "monthly": "$25/mo",
+      "price_line": "first + last month at signup ($50), then $25/mo",
+      "blurb": "This site on your own domain, hosting, SSL and the quote form to your inbox. Step one — then we can run your marketing."
+    },
     "starter": {
       "name": "Starter",
       "setup": "$497",
@@ -29,5 +36,6 @@
       "blurb": "Pro plus video hero, SMS lead alerts, Facebook ads, Google Business Profile setup."
     }
   },
-  "github_repo": "drojo21/Azcontractorpro"
+  "github_repo": "drojo21/Azcontractorpro",
+  "featured_tier": "basic"
 }
