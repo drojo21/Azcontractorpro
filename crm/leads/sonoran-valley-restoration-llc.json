@@ -1,0 +1,37 @@
+{
+  "id": "sonoran-valley-restoration-llc",
+  "source": "roc",
+  "business_name": "Sonoran Valley Restoration LLC",
+  "category": "general",
+  "city": "Tucson",
+  "state": "AZ",
+  "phone": "(240) 643-3485",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Carlos",
+  "roc_number": "362317",
+  "license_class": "KB-2",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-17T18:16:34+00:00",
+  "updated_at": "2026-12-17T18:16:34+00:00",
+  "history": [
+    {
+      "at": "2026-12-17T18:16:34+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}
