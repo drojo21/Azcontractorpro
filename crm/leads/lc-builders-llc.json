@@ -1,0 +1,37 @@
+{
+  "id": "lc-builders-llc",
+  "source": "roc",
+  "business_name": "LC BUILDERS LLC",
+  "category": "fencing",
+  "city": "TUCSON",
+  "state": "AZ",
+  "phone": "(520) 982-8517",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Martin",
+  "roc_number": "362260",
+  "license_class": "CR-14",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-18T18:00:29+00:00",
+  "updated_at": "2026-12-18T18:00:29+00:00",
+  "history": [
+    {
+      "at": "2026-12-18T18:00:29+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}
