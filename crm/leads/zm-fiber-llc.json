@@ -1,0 +1,37 @@
+{
+  "id": "zm-fiber-llc",
+  "source": "roc",
+  "business_name": "Z&M Fiber LLC",
+  "category": "lowvoltage",
+  "city": "Rio Rico",
+  "state": "AZ",
+  "phone": "(623) 209-4314",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Gretchen",
+  "roc_number": "361813",
+  "license_class": "CR-67",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-19T17:29:51+00:00",
+  "updated_at": "2026-12-19T17:29:51+00:00",
+  "history": [
+    {
+      "at": "2026-12-19T17:29:51+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}

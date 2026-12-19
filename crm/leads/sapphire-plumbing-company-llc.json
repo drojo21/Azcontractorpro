@@ -1,0 +1,37 @@
+{
+  "id": "sapphire-plumbing-company-llc",
+  "source": "roc",
+  "business_name": "SAPPHIRE PLUMBING COMPANY LLC",
+  "category": "carpentry",
+  "city": "Tucson",
+  "state": "AZ",
+  "phone": "(520) 369-8892",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Carlos",
+  "roc_number": "361896",
+  "license_class": "CR-61",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-19T17:29:51+00:00",
+  "updated_at": "2026-12-19T17:29:51+00:00",
+  "history": [
+    {
+      "at": "2026-12-19T17:29:51+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}

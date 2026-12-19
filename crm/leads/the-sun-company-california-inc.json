@@ -1,0 +1,37 @@
+{
+  "id": "the-sun-company-california-inc",
+  "source": "roc",
+  "business_name": "THE SUN COMPANY CALIFORNIA, INC.",
+  "category": "general",
+  "city": "TUCSON",
+  "state": "AZ",
+  "phone": "(415) 858-9091",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Emmett",
+  "roc_number": "361953",
+  "license_class": "B-1",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-19T17:29:51+00:00",
+  "updated_at": "2026-12-19T17:29:51+00:00",
+  "history": [
+    {
+      "at": "2026-12-19T17:29:51+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "rr-constructions-llc",
+  "source": "roc",
+  "business_name": "RR CONSTRUCTIONS LLC",
+  "category": "sheetrock",
+  "city": "ORO VALLEY",
+  "state": "AZ",
+  "phone": "(956) 570-4354",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Ricardo",
+  "roc_number": "361892",
+  "license_class": "CR-10",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-19T17:29:51+00:00",
+  "updated_at": "2026-12-19T17:29:51+00:00",
+  "history": [
+    {
+      "at": "2026-12-19T17:29:51+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}

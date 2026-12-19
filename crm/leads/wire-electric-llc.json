@@ -1,0 +1,37 @@
+{
+  "id": "wire-electric-llc",
+  "source": "roc",
+  "business_name": "Wire Electric LLC",
+  "category": "electrical",
+  "city": "MARANA",
+  "state": "AZ",
+  "phone": "(616) 340-4000",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Ryan",
+  "roc_number": "361753",
+  "license_class": "CR-11",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-19T17:29:51+00:00",
+  "updated_at": "2026-12-19T17:29:51+00:00",
+  "history": [
+    {
+      "at": "2026-12-19T17:29:51+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}
