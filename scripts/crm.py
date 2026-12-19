@@ -20,6 +20,10 @@ say; this decides what is due, what is allowed, and what gets recorded.
     python3 scripts/crm.py roc-site <id> <client_id>  # a ROC demo was generated for this lead
     python3 scripts/crm.py sync-sites             # site_building → site_live once deployed
     python3 scripts/crm.py call-list              # writes crm/call-list.csv
+    python3 scripts/crm.py call-site <id> <client_id> # demo built for a call-list lead (stays call_list)
+    python3 scripts/crm.py call-result <id> <outcome> [--email a@b.com] [--note "..."]
+    python3 scripts/crm.py call-sheet             # writes crm/call-sheet.json for the phone call page
+    python3 scripts/crm.py apply-calls            # applies crm/calls/*.json logged from the call page
     python3 scripts/crm.py stats
     python3 scripts/crm.py validate
 
@@ -27,6 +31,12 @@ Lead status flow:
     new ─► (find email) ─► ready ─► site_building ─► site_live ─► contacted ─► replied ─► paid ─► live
               └─ no email ─► call_list                     (follow-ups)  └─► dead / unsubscribed
 Flags: needs_daniel = "<reason>" (Claude stops and leaves it for Daniel).
+
+Phone-first lane (most new ROC licensees publish no email):
+    call_list ─► demo built anyway (call-site) ─► Daniel calls/texts from the call page
+        ├─ got_email      ─► site_live (or ready) → the normal email flow takes over
+        ├─ interested     ─► stays call_list, flagged hot; Daniel texts the checkout link
+        └─ not_interested / wrong_number ─► dead
 """
 import argparse, csv, json, re, sys, unicodedata
 from datetime import datetime, timedelta, timezone
@@ -39,7 +49,15 @@ SETTINGS = CRM / "settings.json"
 SUPPRESS = CRM / "suppression.txt"
 CFG = ROOT / "config" / "acp.json"
 
-STATUSES = ["new", "call_list", "ready", "site_building", "site_live", "contacted", "replied",
+CALLS = CRM / "calls"
+CALL_SHEET = CRM / "call-sheet.json"
+CALL_OUTCOMES = {
+    # outcome: (counts as an attempt, reached a person)
+    "no_answer": (True, False), "voicemail": (True, False), "texted": (True, False),
+    "call_back": (True, True), "interested": (True, True), "got_email": (True, True),
+    "not_interested": (True, True), "wrong_number": (True, False),
+}
+STATUSES = ["new","call_list", "ready", "site_building", "site_live", "contacted", "replied",
             "paid", "live", "dead", "unsubscribed"]
 TERMINAL = {"dead", "unsubscribed"}
 SOURCES = {"roc", "maps", "inbound"}
@@ -141,8 +159,8 @@ def due(s: dict) -> dict:
     today = t.date().isoformat()
     sent_today = sum(1 for l in all_leads() for x in l.get("touches", [])
                      if x.get("kind") == "outreach" and str(x.get("at", "")).startswith(today))
-    out = {k: [] for k in ("find_email", "build_site", "check_site", "first_email", "follow_up",
-                           "awaiting_approval", "onboard", "marketing_pitch", "needs_daniel")}
+    out = {k: [] for k in ("find_email", "build_site", "build_call_site", "check_site", "first_email",
+                           "follow_up", "awaiting_approval", "onboard", "marketing_pitch", "needs_daniel")}
     blocked = suppressed()
     for l in all_leads():
         st = l.get("status")
@@ -156,7 +174,11 @@ def due(s: dict) -> dict:
         if l.get("pending_draft_id"):
             out["awaiting_approval"].append({"id": l["id"], "draft_id": l["pending_draft_id"]})
             continue
-        if st == "new":
+        if st == "call_list":
+            # No public email: build the demo anyway so Daniel has something to show on the call.
+            if l.get("source") == "roc" and l.get("phone") and not (l.get("site") or {}).get("client_id"):
+                out["build_call_site"].append((l.get("created_at", ""), l["id"]))
+        elif st == "new":
             out["find_email"].append(l["id"])
         elif st == "ready":
             out["build_site"].append(l["id"])
@@ -183,6 +205,8 @@ def due(s: dict) -> dict:
     out["first_email"] = out["first_email"][:room]
     # Don't build more sites than we can email in the next couple of days.
     out["build_site"] = out["build_site"][:max(0, cap * 2 - len(out["check_site"]))]
+    # Newest licences first: they're the likeliest to still need a website.
+    out["build_call_site"] = [i for _, i in sorted(out["build_call_site"], reverse=True)][:int(s.get("call_sites_per_run", 10))]
     out["meta"] = {
         "mode": s.get("mode", "approve"),
         "approved_sends": s.get("approved_sends", 0),
@@ -293,19 +317,147 @@ def cmd_roc_site(a):
     print(lead["id"])
 
 
+def site_url_for(client_id: str) -> str:
+    cj = ROOT / "clients" / client_id / "client.json"
+    if not cj.exists():
+        return ""
+    d = (json.loads(cj.read_text()).get("deploy") or {})
+    return d.get("netlify_subdomain") and f"https://{d['netlify_subdomain']}" or d.get("netlify_url", "")
+
+
+def rename_lead(lead: dict, new_id: str, by: str):
+    if new_id != lead["id"]:
+        if path(new_id).exists():
+            sys.exit(f"another lead already uses {new_id}")
+        path(lead["id"]).unlink()
+        history(lead, f"renamed from {lead['id']} to match its site", by)
+        lead["id"] = new_id
+
+
+def cmd_call_site(a):
+    """A demo was generated for a call-list lead. Same as roc-site, but the lead stays
+    on the call list: there is no email to send it to, Daniel calls or texts instead."""
+    lead = load(a.id)
+    if lead.get("status") != "call_list":
+        sys.exit(f"{a.id} is {lead.get('status')}, not call_list — use roc-site")
+    if not ID_RE.match(a.client_id):
+        sys.exit("bad client id")
+    lead["site"] = {**(lead.get("site") or {}), "kind": "roc", "client_id": a.client_id}
+    rename_lead(lead, a.client_id, a.by)
+    history(lead, f"call-list demo requested: clients/{a.client_id}/", a.by)
+    save(lead)
+    print(lead["id"])
+
+
+def cmd_call_result(a):
+    """Record how a call/text went. Moves the lead only when the outcome decides it."""
+    if a.outcome not in CALL_OUTCOMES:
+        sys.exit(f"outcome must be one of {sorted(CALL_OUTCOMES)}")
+    lead = load(a.id)
+    if lead.get("status") in TERMINAL | {"paid", "live"}:
+        print(f"skip: {lead['id']} is {lead['status']}")
+        return
+    attempt, reached = CALL_OUTCOMES[a.outcome]
+    c = lead.setdefault("call", {"attempts": 0, "reached": False, "last_outcome": "", "last_at": "", "notes": []})
+    c["attempts"] = int(c.get("attempts", 0)) + (1 if attempt else 0)
+    c["reached"] = bool(c.get("reached")) or reached
+    c["last_outcome"] = a.outcome
+    c["last_at"] = a.at or iso(now())
+    if a.note:
+        c.setdefault("notes", []).append({"at": c["last_at"], "note": a.note[:500]})
+    if a.outcome == "interested":
+        c["hot"] = True
+    note = f"call: {a.outcome}" + (f" — {a.note[:200]}" if a.note else "")
+    if a.outcome == "got_email":
+        email = (a.email or "").strip()
+        if not EMAIL_RE.match(email):
+            sys.exit("got_email needs --email with a valid address")
+        lead["email"] = email
+        lead["email_source"] = "told Daniel on the phone"
+        # Demo already up → the first email goes out next run; otherwise build it first.
+        lead["status"] = "site_live" if (lead.get("site") or {}).get("url") else "ready"
+        note += f" → {lead['status']}"
+    elif a.outcome in ("not_interested", "wrong_number"):
+        lead["status"] = "dead"
+        note += " → dead"
+    history(lead, note, a.by)
+    save(lead)
+    print(json.dumps({"id": lead["id"], "status": lead["status"], "call": c}))
+
+
+def cmd_call_sheet(a):
+    """crm/call-sheet.json — what the phone call page (backend /admin/calls.html) shows."""
+    s = settings()
+    cfg = json.loads(CFG.read_text())
+    rows = []
+    for l in all_leads():
+        if l.get("status") != "call_list" or not l.get("phone"):
+            continue
+        c = l.get("call") or {}
+        rows.append({
+            "id": l["id"], "business": l.get("business_name", ""), "first_name": (l.get("owner_first_name") or "").title(),
+            "trade": l.get("category", ""), "city": (l.get("city") or "").title(), "phone": l["phone"],
+            "roc": l.get("roc_number", ""), "license_class": l.get("license_class", ""),
+            "demo_url": (l.get("site") or {}).get("url", ""), "checkout_url": checkout_url(l),
+            "attempts": int(c.get("attempts", 0)), "hot": bool(c.get("hot")),
+            "last_outcome": c.get("last_outcome", ""), "last_at": c.get("last_at", ""),
+            "notes": [n.get("note", "") for n in (c.get("notes") or [])][-3:],
+            "added": l.get("created_at", "")[:10],
+        })
+    # Hot first, then ones with a demo to show, then fewest tries, then newest licence.
+    rows.sort(key=lambda r: r["added"], reverse=True)
+    rows.sort(key=lambda r: (not r["hot"], not r["demo_url"], r["attempts"]))
+    out = {"generated_at": iso(now()), "from_name": s.get("from_name", "Daniel Rojo"),
+           "business_name": s.get("business_name", "AZ Contractor Pro"), "phone": s.get("phone", ""),
+           "sales_site": cfg.get("sales_site_url", ""), "leads": rows}
+    CALL_SHEET.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    print(f"{len(rows)} on the call sheet ({sum(1 for r in rows if r['demo_url'])} with a demo) → {CALL_SHEET.relative_to(ROOT)}")
+
+
+def cmd_apply_calls(a):
+    """Apply crm/calls/*.json (one per tap on the call page, committed by backend calls.js), then delete them."""
+    if not CALLS.exists():
+        print("0 call results"); return
+    done = 0
+    for p in sorted(CALLS.glob("*.json")):
+        try:
+            ev = json.loads(p.read_text())
+        except json.JSONDecodeError:
+            print(f"WARN unreadable {p.name}", file=sys.stderr); continue
+        lid = ev.get("lead_id", "")
+        if not ID_RE.match(lid) or not path(lid).exists() or ev.get("outcome") not in CALL_OUTCOMES:
+            print(f"WARN skipping {p.name}: unknown lead or outcome", file=sys.stderr)
+            p.unlink(); continue
+        ns = argparse.Namespace(id=lid, outcome=ev["outcome"], email=ev.get("email", ""),
+                                note=ev.get("note", ""), at=ev.get("at", ""), by="call page")
+        try:
+            cmd_call_result(ns)
+        except SystemExit as e:
+            print(f"WARN {p.name}: {e}", file=sys.stderr)
+        p.unlink()
+        done += 1
+    print(f"{done} call result(s) applied")
+
+
 def cmd_sync_sites(a):
     """site_building → site_live once the deploy run has recorded a URL."""
     n = 0
     for lead in all_leads():
+        site = lead.get("site") or {}
+        if lead.get("status") == "call_list" and site.get("client_id") and not site.get("url"):
+            url = site_url_for(site.get("client_id"))
+            if url:
+                lead["site"]["url"] = url
+                lead["site"]["built_at"] = iso(now())
+                history(lead, f"call-list demo live: {url}", "crm.py")
+                save(lead)
+                n += 1
+            continue
         if lead.get("status") != "site_building":
             continue
-        site = lead.get("site") or {}
         url = ""
         if site.get("kind") == "roc":
-            cj = ROOT / "clients" / (site.get("client_id") or lead["id"]) / "client.json"
-            if cj.exists():
-                d = (json.loads(cj.read_text()).get("deploy") or {})
-                url = d.get("netlify_subdomain") and f"https://{d['netlify_subdomain']}" or d.get("netlify_url", "")
+            url = site_url_for(site.get("client_id") or lead["id"])
         else:
             url = site.get("url", "")
         if url:
@@ -458,6 +610,10 @@ def main():
     p = sp.add_parser("import-roc"); p.add_argument("--csv", default="data/buildable-tucson.csv"); p.add_argument("--limit", type=int, default=10)
     p = sp.add_parser("add"); p.add_argument("--json", required=True)
     sp.add_parser("call-list"); sp.add_parser("stats"); sp.add_parser("validate")
+    p = sp.add_parser("call-site"); p.add_argument("id"); p.add_argument("client_id")
+    p = sp.add_parser("call-result"); p.add_argument("id"); p.add_argument("outcome")
+    p.add_argument("--email", default=""); p.add_argument("--note", default=""); p.add_argument("--at", default="")
+    sp.add_parser("call-sheet"); sp.add_parser("apply-calls")
     a = ap.parse_args()
     LEADS.mkdir(parents=True, exist_ok=True)
 
@@ -479,6 +635,10 @@ def main():
     elif a.cmd == "call-list": cmd_call_list(a)
     elif a.cmd == "stats": cmd_stats(a)
     elif a.cmd == "validate": cmd_validate(a)
+    elif a.cmd == "call-site": cmd_call_site(a)
+    elif a.cmd == "call-result": cmd_call_result(a)
+    elif a.cmd == "call-sheet": cmd_call_sheet(a)
+    elif a.cmd == "apply-calls": cmd_apply_calls(a)
 
 
 if __name__ == "__main__":

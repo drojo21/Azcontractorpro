@@ -1,0 +1,140 @@
+{
+  "business_name": "Z&M Fiber LLC",
+  "city": "Rio Rico",
+  "client_id": "zm-fiber-llc",
+  "deploy": {
+    "claim_link_sent_at": "",
+    "claimed_at": "",
+    "custom_domain": "",
+    "demo": true,
+    "demo_contact": {
+      "email": "",
+      "lead_id": "zm-fiber-llc",
+      "name": "",
+      "phone": "(623) 209-4314"
+    },
+    "demo_requested_at": "2026-12-19T21:49:02+00:00",
+    "demo_source": "ROC active list + enrichment (361813)",
+    "last_built_at": "",
+    "last_tier_built": "",
+    "netlify_site_id": "",
+    "netlify_url": "",
+    "repo": ""
+  },
+  "email": "",
+  "emergency_service": false,
+  "facebook_url": "",
+  "faqs": [
+    {
+      "a": "Yes. Z&M Fiber LLC holds Arizona ROC license #361813, a CR-67 classification, and carries liability insurance. You can verify it at azroc.gov.",
+      "q": "Is Z&M Fiber LLC licensed and insured?"
+    },
+    {
+      "a": "We serve Rio Rico and the surrounding communities.",
+      "q": "What areas do you serve?"
+    },
+    {
+      "a": "No. Estimates are free and done on site, and you get the scope and price in writing before anyone starts work. Call (623) 209-4314 to schedule.",
+      "q": "Do you charge for estimates?"
+    },
+    {
+      "a": "We handle security cameras, structured wiring, access control, audio & video.",
+      "q": "What low voltage services do you offer?"
+    },
+    {
+      "a": "It depends on scope, but you get a schedule in writing with the estimate — including what happens if weather or inspections move a date.",
+      "q": "How long does a typical project take?"
+    },
+    {
+      "a": "Search ROC #361813 at azroc.gov. It takes about thirty seconds and shows license status, classification, and any complaint history.",
+      "q": "How do I verify your contractor license?"
+    }
+  ],
+  "hero_subhead": "Licensed low voltage work in Rio Rico — free written estimates, and the same crew from first day to final walkthrough.",
+  "hours": "Mo-Fr 07:00-17:00, Sa 08:00-14:00",
+  "integrations": {
+    "facebook_page_id": "",
+    "gallery_endpoint": "https://script.google.com/macros/s/AKfycbyI32MuHF9ouyyhQ1qlfqQatEIgECCWbZbPxCGFXc9Whvs6oNwfw-T1NCtwOfz7jFJxng/exec",
+    "google_place_id": "",
+    "lead_endpoint": "https://script.google.com/macros/s/AKfycbyI32MuHF9ouyyhQ1qlfqQatEIgECCWbZbPxCGFXc9Whvs6oNwfw-T1NCtwOfz7jFJxng/exec",
+    "notification_email": "",
+    "portal_url": ""
+  },
+  "license_class": "CR-67",
+  "license_class_description": "Low Voltage Communication Systems",
+  "marketing": {
+    "fb_interests": [
+      "Smart home",
+      "Home security",
+      "Home theater",
+      "Home improvement"
+    ],
+    "gbp_primary_category": "Security System Installer",
+    "gbp_secondary_category": "Home Automation Company"
+  },
+  "owner": "Gretchen",
+  "owner_first_name": "Gretchen",
+  "payment_plans": "",
+  "phone": "(623) 209-4314",
+  "reviews": [],
+  "roc_number": "361813",
+  "roc_status": "Active",
+  "roc_verified": {
+    "also_holds": [],
+    "expiration_date": "2027-10-31",
+    "snapshot_date": "2026-09-08",
+    "source": "azroc posting list",
+    "verified_at": "2026-12-19T21:49:02+00:00"
+  },
+  "schema_version": "1.0",
+  "service_area": [
+    "Rio Rico"
+  ],
+  "services": [
+    {
+      "name": "Security Cameras",
+      "slug": "security-cameras",
+      "summary": "Camera systems placed for real coverage, with the recorder somewhere safe."
+    },
+    {
+      "name": "Structured Wiring",
+      "slug": "structured-wiring",
+      "summary": "Data and coax runs terminated and labeled in a proper panel."
+    },
+    {
+      "name": "Access Control",
+      "slug": "access-control",
+      "summary": "Gate, door, and intercom systems installed and integrated."
+    },
+    {
+      "name": "Audio & Video",
+      "slug": "audio-video",
+      "summary": "Distributed audio and theater wiring done before the drywall closes."
+    }
+  ],
+  "short_name": "Z&M Fiber",
+  "site_url": "",
+  "state": "AZ",
+  "tagline": "Wired Clean. Working Always.",
+  "target_customer": "both",
+  "theme": {
+    "accent": "#38bdf8",
+    "accent_dark": "#2e9bcb",
+    "body_font": "DM Sans",
+    "display_font": "Outfit",
+    "google_fonts": "Outfit:wght@400;600;700|DM+Sans:wght@400;500",
+    "primary": "#1e293b",
+    "primary_dark": "#17202e",
+    "primary_light": "#47505e"
+  },
+  "tier": "lite",
+  "trade": "lowvoltage",
+  "trade_confidence": "high",
+  "why_us": [
+    "Licensed, bonded, and insured — ROC #361813, verifiable at azroc.gov in about thirty seconds",
+    "Free on-site estimates, written before any work starts",
+    "The same crew from the first day to the final walkthrough"
+  ],
+  "years_in_business": null,
+  "zip": "85648"
+}

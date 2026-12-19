@@ -30,6 +30,7 @@ write and send his email, and that Daniel reads every thread that needs him.
 
 ```bash
 git clone https://github.com/drojo21/Azcontractorpro repo && cd repo   # default branch Main1
+python3 scripts/crm.py apply-calls     # what Daniel logged on the phone call page
 python3 scripts/crm.py sync-sites
 python3 scripts/crm.py due > /tmp/due.json && cat /tmp/due.json
 ```
@@ -44,7 +45,7 @@ python3 scripts/crm.py due > /tmp/due.json && cat /tmp/due.json
   yet: do nothing and send no email.
 - Current time in Arizona decides what you may send (step 5). Arizona has no DST: UTC-7.
 
-`due.json` lists the work: `find_email`, `build_site`, `check_site`, `first_email`,
+`due.json` lists the work: `find_email`, `build_site`, `build_call_site`, `check_site`, `first_email`,
 `follow_up`, `give_up`, `awaiting_approval`, `onboard`, `marketing_pitch`, `needs_daniel`,
 and `meta.send_emails` (`false` = approval mode: write Gmail drafts; `true` = send).
 
@@ -141,6 +142,22 @@ offers. Use nothing you can't verify. No reviews, prices, hours, staff names, ye
 or "best in Tucson". `publish_custom.py` refuses pages that claim licensure, lack noindex, or
 lack the $25 checkout link. Leave the comment block at the top out of the final file.
 
+**Call-list leads (`build_call_site`)** — most new licensees publish no email, so Daniel calls
+or texts them from the phone call page (`<backend_url>/admin/calls.html`). Build their demo anyway
+so he has a link to send. Same builder and licence gate as above, but record it with
+`call-site` (the lead stays `call_list`):
+
+```bash
+printf '%s' '{"business":"<business_name>","roc":"<roc_number>","phone":"<phone>","city":"<city>","service":"<category>","lead_id":"<id>"}' > /tmp/req.json
+CID=$(python3 scripts/demo_request.py --payload-file /tmp/req.json | tail -1)
+python3 scripts/crm.py call-site <id> "$CID"
+```
+
+Improve the copy the same way (facts only). If the gate refuses, `crm.py log <id> "<reason>"` and
+move on; the lead stays on the call list without a demo. No email is sent for these. When Daniel
+taps "Got their email" on the call page, `apply-calls` moves the lead to `site_live`, and it shows
+up in `first_email` like any other.
+
 Commit and push all site work together (see step 6). ROC demos publish through
 `deploy.yml` (~3 min); custom pages through `custom-sites.yml` (~1 min). Before writing first
 emails, wait up to 8 minutes: `git pull --rebase && python3 scripts/crm.py sync-sites`
@@ -188,7 +205,9 @@ This is a one-time business offer. Not interested? Reply "stop" and you won't he
 > <footer>
 
 ROC contractors: you may mention they recently got their ROC license ("congrats on the new
-license"). Maps businesses: don't mention how you found them beyond "I noticed you don't have
+license"). If the lead has a `call` record with `reached: true` (Daniel spoke to them and got
+their email), the first email is not cold: open with "Good talking with you — here's the website
+I mentioned", keep the rest the same, and use any `call.notes` (e.g. "wants it on his domain"). Maps businesses: don't mention how you found them beyond "I noticed you don't have
 a website".
 
 **Follow-up 1** (day 3, same thread): two or three sentences — the link still works, one
@@ -215,6 +234,7 @@ offer a 15-minute call with Daniel about posts/ads/Google profile. Then
 ## 6. Save your work
 
 ```bash
+python3 scripts/crm.py call-sheet     # refresh the phone call page's list
 python3 scripts/crm.py validate
 git add crm sites clients
 git commit -m "autopilot: <what happened, short>"
@@ -236,7 +256,8 @@ Plain list:
 - Needs you: one line each with the lead's name, phone and what they want.
 - Today: emails found, sites built, emails sent/drafted, replies handled, new customers, MRR
   (`crm.py stats`).
-- Call list: count + "crm/call-list.csv in the repo" (leads with a phone but no public email).
+- Call list: count, how many have a demo ready, and how many are hot, + the link
+  `https://acp-backend-tucson.netlify.app/admin/calls.html` (tap to call/text, tap what happened).
 - Anything that broke.
 
 ## Never

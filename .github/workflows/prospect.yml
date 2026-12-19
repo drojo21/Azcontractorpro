@@ -40,8 +40,10 @@ jobs:
 
       - name: Sites that finished deploying, call list, sanity check
         run: |
+          python3 scripts/crm.py apply-calls
           python3 scripts/crm.py --by prospect.yml sync-sites
           python3 scripts/crm.py call-list
+          python3 scripts/crm.py call-sheet
           python3 scripts/crm.py validate
 
       - name: Commit
