@@ -1,0 +1,37 @@
+{
+  "id": "titan-dirt-and-septic-llc",
+  "source": "roc",
+  "business_name": "Titan Dirt and Septic LLC",
+  "category": "excavating",
+  "city": "Marana",
+  "state": "AZ",
+  "phone": "(520) 358-7042",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "James",
+  "roc_number": "361649",
+  "license_class": "R-2",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-20T17:39:17+00:00",
+  "updated_at": "2026-12-20T17:39:17+00:00",
+  "history": [
+    {
+      "at": "2026-12-20T17:39:17+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}

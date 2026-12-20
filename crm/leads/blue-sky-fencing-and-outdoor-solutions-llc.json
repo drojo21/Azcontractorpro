@@ -1,0 +1,37 @@
+{
+  "id": "blue-sky-fencing-and-outdoor-solutions-llc",
+  "source": "roc",
+  "business_name": "Blue Sky Fencing And Outdoor Solutions LLC",
+  "category": "fencing",
+  "city": "Vail",
+  "state": "AZ",
+  "phone": "(815) 557-2864",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Jarrett",
+  "roc_number": "361716",
+  "license_class": "R-14",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-20T17:39:17+00:00",
+  "updated_at": "2026-12-20T17:39:17+00:00",
+  "history": [
+    {
+      "at": "2026-12-20T17:39:17+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}
