@@ -1,6 +1,7 @@
 id,business_name,owner_first_name,category,city,phone,source,added
 aa-custom-builders-llc,"AA CUSTOM BUILDERS, LLC",Alexander,general,Tucson,(602) 908-3455,roc,2026-12-19
 agua-nueva-stucco-and-lathing-llc,Agua Nueva Stucco And Lathing LLC,Isidro,masonry,Tucson,(520) 273-5103,roc,2026-12-20
+americas-best-choice-of-tucson-az-llc,America's Best Choice of Tucson AZ. LLC,Antonio,carpentry,TUCSON,(520) 382-8587,roc,2026-12-21
 apex-drywall-solutions-llc,APEX DRYWALL SOLUTIONS LLC,miguel,sheetrock,SAHUARITA,(520) 406-8965,roc,2026-12-16
 arizona-glass-brothers-llc,ARIZONA GLASS BROTHERS LLC,Jason,handyman,Tucson,(602) 622-2003,roc,2026-12-20
 arizona-mighty-plumbing-llc,Arizona Mighty Plumbing LLC,Emanuel,plumbing,Rio Rico,(520) 987-2702,roc,2026-12-17
@@ -8,10 +9,15 @@ bakers-dozen-roofing-llc,Baker's Dozen Roofing LLC,Benjamin,roofing,Tucson,(520)
 baldwin-pools-service-and-repair-llc,BALDWIN POOLS SERVICE AND REPAIR LLC,Cale,pools,VAIL,(602) 885-4110,roc,2026-12-18
 bear-canyon-nursery-and-landscaping-inc,Bear Canyon Nursery and Landscaping Inc,Michael,landscaping,Tucson,(520) 760-2333,roc,2026-12-20
 bear-down-flooring-llc,Bear Down Flooring LLC,Diego,tile,TUCSON,(520) 912-5798,roc,2026-12-20
+bear-down-roofing-llc,Bear Down Roofing LLC,Jesus,roofing,TUCSON,(520) 380-7476,roc,2026-12-21
+blazeys-home-services-llc,Blazey's Home Services LLC,Omar,handyman,Tucson,(520) 465-1719,roc,2026-12-21
+blu-hammer-construction-llc,Blu Hammer Construction LLC,Edward,general,Tucson,(520) 243-3593,roc,2026-12-21
 blue-sky-fencing-and-outdoor-solutions-llc,Blue Sky Fencing And Outdoor Solutions LLC,Jarrett,fencing,Vail,(815) 557-2864,roc,2026-12-20
 bmf-home-remodeling-and-maintenance-llc,BMF HOME REMODELING AND MAINTENANCE LLC,Thalia,general,TUCSON,(520) 360-0229,roc,2026-12-17
 bonzer-fabrication-and-design-llc,BONZER FABRICATION AND DESIGN LLC,Robert,welding,TUCSON,(520) 891-2293,roc,2026-12-16
+call-doug-llc,Call Doug LLC,Douglas,handyman,Green Valley,(520) 444-7839,roc,2026-12-21
 chamas-construction-llc,CHAMAS CONSTRUCTION LLC,Houssein,general,TUCSON,(520) 820-9936,roc,2026-12-17
+cooper-plumbing-llc,COOPER PLUMBING LLC,Anthony,plumbing,TUCSON,(520) 260-7949,roc,2026-12-21
 crimar-holdings-ltd-lp,Crimar Holdings LTD LP,Denise,pools,Tucson,(520) 389-0479,roc,2026-12-17
 curlys-construction-llc,Curly's Construction LLC,Damion,sheetrock,Tucson,(520) 991-2689,roc,2026-12-20
 darwin-ashley-greenwell,Darwin Ashley Greenwell,Darwin,general,Tucson,(650) 833-8149,roc,2026-12-17
@@ -32,14 +38,18 @@ green-valley-screens-more-llc,Green Valley Screens & More LLC,Lincoln,awnings,Gr
 happy-tails-painting-llc,"Happy Tails Painting, LLC",Denise,painting,Tucson,(520) 334-7434,roc,2026-12-19
 honestly-hvac-llc,Honestly HVAC LLC,James,hvac,TUCSON,(520) 820-5422,roc,2026-12-16
 i-10-underground-llc,I-10 Underground LLC,Alejandro,plumbing,Tucson,(619) 480-4791,roc,2026-12-16
+ja-ii-lath-stucco-llc,JA II Lath & Stucco LLC,Jose,masonry,TUCSON,(520) 425-3489,roc,2026-12-21
 jiancai-chen,Jiancai Chen,Jiancai,roofing,Tucson,(626) 554-4892,roc,2026-12-16
 john-joseph-lopez,John Joseph Lopez,John,painting,Sierra Vista,(559) 859-7435,roc,2026-12-17
 josephson-custom-builders-llc,"JOSEPHSON CUSTOM BUILDERS, LLC",Nicholas,general,TUCSON,(520) 850-2805,roc,2026-12-18
 lc-builders-llc,LC BUILDERS LLC,Martin,fencing,TUCSON,(520) 982-8517,roc,2026-12-18
 leon-carpet-llc,Leon Carpet LLC,Victor,tile,Tucson,(520) 861-0701,roc,2026-12-20
+liminal-path-ventures-llc,Liminal Path Ventures LLC,Nathan,glass,Tucson,(520) 599-3395,roc,2026-12-21
 lincoln-brayer,Lincoln Brayer,Lincoln,handyman,Sahuarita,(520) 548-8156,roc,2026-12-18
+llanos-irrigation-landscapes-llc,Llanos Irrigation & landscapes LLC,thomas,landscaping,TUCSON,(520) 988-0505,roc,2026-12-21
 masterpiece-home-builders-llc,"MASTERPIECE HOME BUILDERS, LLC",Adam,general,TUCSON,(480) 703-3098,roc,2026-12-17
 mcja-lath-stucco-llc,MCJA Lath & Stucco LLC,Carlos,carpentry,TUCSON,(520) 627-4647,roc,2026-12-17
+mesa-verde-plumbing-llc,Mesa Verde Plumbing LLC,Michael,plumbing,Tucson,(520) 808-7667,roc,2026-12-21
 miles-hvac-llc,Miles HVAC LLC,Steven,hvac,TUCSON,(520) 270-2448,roc,2026-12-20
 my-plumber-plumbing-services-llc,My Plumber Plumbing Services LLC,Joseph,plumbing,Tucson,(520) 313-7513,roc,2026-12-16
 oenex-llc,Oenex LLC,Jeffrey,tile,Tucson,(520) 401-2092,roc,2026-12-19
@@ -48,6 +58,7 @@ pfm-homes-llc,PFM Homes LLC,Paulo,general,Tucson,(520) 425-5878,roc,2026-12-17
 prime-builds-llc,PRIME BUILDS LLC,Alejandro,general,Tucson,(520) 907-2580,roc,2026-12-18
 primmer-paints-llc,Primmer Paints LLC,Evangeline,painting,Tucson,(674) 857-5539,roc,2026-12-20
 priority-homes-solution-llc,"Priority Homes Solution, LLC",Christopher,handyman,TUCSON,(520) 624-1206,roc,2026-12-18
+purflo-plumbing-llc,Purflo Plumbing LLC,Adam,plumbing,Tucson,(520) 288-0895,roc,2026-12-21
 rauson-renovations-llc,RAUSON RENOVATIONS LLC,Kevin,general,Corona de Tucson,(253) 377-3413,roc,2026-12-16
 redline-repairs-llc,Redline Repairs LLC,Kyle,handyman,Tucson,(520) 975-2715,roc,2026-12-18
 reno-plumbing-llc,Reno Plumbing LLC,Christian,plumbing,Tucson,(520) 347-9995,roc,2026-12-17
@@ -71,6 +82,7 @@ titan-dirt-and-septic-llc,Titan Dirt and Septic LLC,James,excavating,Marana,(520
 trade-winds-heating-cooling-llc,Trade Winds Heating & Cooling LLC,Michael,hvac,TUCSON,(520) 208-5122,roc,2026-12-17
 twinridge-construction-inc,"TwinRidge Construction, Inc.",Jose,septic,Tucson,(520) 405-5941,roc,2026-12-20
 wire-electric-llc,Wire Electric LLC,Ryan,electrical,MARANA,(616) 340-4000,roc,2026-12-19
+wit-construction-drywall-llc,WIT Construction & Drywall LLC,George,general,Tucson,(520) 248-7350,roc,2026-12-21
 wy-colt-construction-llc,Wy-Colt Construction LLC,Lawrence,general,TUCSON,(520) 240-8100,roc,2026-12-19
 xtreme-roofing-llc,XTREME ROOFING LLC,Dayana,roofing,TUCSON,(520) 332-3997,roc,2026-12-19
 zm-fiber-llc,Z&M Fiber LLC,Gretchen,lowvoltage,Rio Rico,(623) 209-4314,roc,2026-12-19
