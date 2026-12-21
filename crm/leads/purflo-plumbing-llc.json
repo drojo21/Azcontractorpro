@@ -1,0 +1,37 @@
+{
+  "id": "purflo-plumbing-llc",
+  "source": "roc",
+  "business_name": "Purflo Plumbing LLC",
+  "category": "plumbing",
+  "city": "Tucson",
+  "state": "AZ",
+  "phone": "(520) 288-0895",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Adam",
+  "roc_number": "361179",
+  "license_class": "CR-37",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-21T21:35:02+00:00",
+  "updated_at": "2026-12-21T21:35:02+00:00",
+  "history": [
+    {
+      "at": "2026-12-21T21:35:02+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}
