@@ -12,7 +12,7 @@
   "roc_number": "360929",
   "license_class": "KB-2",
   "maps": {},
-  "status": "new",
+  "status": "call_list",
   "needs_daniel": "",
   "site": {
     "kind": "",
@@ -26,12 +26,17 @@
   "live_at": "",
   "marketing_pitched_at": "",
   "created_at": "2026-12-22T19:51:08+00:00",
-  "updated_at": "2026-12-22T19:51:08+00:00",
+  "updated_at": "2026-12-22T20:42:37+00:00",
   "history": [
     {
       "at": "2026-12-22T19:51:08+00:00",
       "by": "crm.py",
       "note": "imported from data/buildable-tucson.csv"
+    },
+    {
+      "at": "2026-12-22T20:42:37+00:00",
+      "by": "claude",
+      "note": "set status=call_list"
     }
   ]
 }
