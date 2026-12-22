@@ -83,6 +83,8 @@ BUILDER_KEY=xxx python3 scripts/publish.py            # do it
 
 Or GitHub → Actions → *Build and publish contractor sites* → **Run workflow** → tick *all*.
 
+**Holding a site back:** `"publish": "manual"` under `deploy` in a `client.json` keeps that site out of automatic builds (and out of *all*), so a builder change can't replace it. Luis Rojo's Masonry is set this way. To publish it on purpose: **Run workflow** → *only*: `luis-rojos-masonry-llc`.
+
 ## What a site is
 
 - **lite** — one page (`index.html`): hero, services, about, gallery, reviews, FAQ, service area, quote form. ~55 KB. This is the preview you send prospects.

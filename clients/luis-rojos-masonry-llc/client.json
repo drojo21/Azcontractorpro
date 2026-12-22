@@ -11,6 +11,7 @@
     "netlify_site_id": "e0eb4c0d-62a2-46b8-b906-816f32ada86a",
     "netlify_subdomain": "fancy-pavlova-f81435.netlify.app",
     "netlify_url": "https://luisrojosmasonry.com",
+    "publish": "manual",
     "repo": ""
   },
   "email": "luisr@luisrojosmasonry.com",
@@ -45,6 +46,7 @@
   "hero_subhead": "Licensed masonry work in Tucson — free written estimates, and the same crew from first day to final walkthrough.",
   "hours": "Mo-Fr 07:00-17:00, Sa 08:00-14:00",
   "integrations": {
+    "crm_endpoint": "https://api.luisrojosmasonry.com/api/public/leads/luis-rojos-masonry",
     "drive_folders": {
       "hero_bg_folder_id": "1VS6CLmWTNHaSHqFq-wQY-kzlFwGjBcZp"
     },

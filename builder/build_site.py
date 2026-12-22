@@ -217,6 +217,10 @@ def build(client_path: Path, out: Path, tier: str | None = None, base_url: str =
 
     lead_endpoint = c["integrations"].get("lead_endpoint") or cfg.get("apps_script_url", "")
     gallery_endpoint = c["integrations"].get("gallery_endpoint") or lead_endpoint
+    # Optional: the client's own Foreman CRM. Requests go there and to the sheet.
+    crm_endpoint = c["integrations"].get("crm_endpoint") or ""
+    if crm_endpoint and not crm_endpoint.startswith("https://"):
+        raise SystemExit(f"{client_path}: integrations.crm_endpoint must start with https://")
     trade_label = acp.trades[c["trade"]]["label"]
 
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]),
@@ -283,6 +287,7 @@ def build(client_path: Path, out: Path, tier: str | None = None, base_url: str =
                   demo=demo, offers=offers, sales_site_url=sales, pay=pay,
                   hours_human=hours_human(c["hours"]), roc_url=ROC_URL + c["roc_number"],
                   lead_endpoint=lead_endpoint, gallery_endpoint=gallery_endpoint,
+                  crm_endpoint=crm_endpoint,
                   lead_form_js=lead_js, favicon=favicon(c), year=date.today().year,
                   url=lambda p: p, slug=slugify, hero_bg_url=hero_bg_url)
 
