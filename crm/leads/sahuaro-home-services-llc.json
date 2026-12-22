@@ -1,0 +1,37 @@
+{
+  "id": "sahuaro-home-services-llc",
+  "source": "roc",
+  "business_name": "Sahuaro Home Services LLC",
+  "category": "painting",
+  "city": "Oro Valley",
+  "state": "AZ",
+  "phone": "(520) 815-3425",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Martin",
+  "roc_number": "360892",
+  "license_class": "CR-34",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-22T19:51:08+00:00",
+  "updated_at": "2026-12-22T19:51:08+00:00",
+  "history": [
+    {
+      "at": "2026-12-22T19:51:08+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "property-management-hvac-pros-llc",
+  "source": "roc",
+  "business_name": "Property Management HVAC Pros LLC",
+  "category": "hvac",
+  "city": "SAHUARITA",
+  "state": "AZ",
+  "phone": "(520) 330-6377",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Kevin",
+  "roc_number": "361102",
+  "license_class": "CR-39",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-22T19:51:08+00:00",
+  "updated_at": "2026-12-22T19:51:08+00:00",
+  "history": [
+    {
+      "at": "2026-12-22T19:51:08+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}
