@@ -1,0 +1,37 @@
+{
+  "id": "saguaro-valley-plumbing-llc",
+  "source": "roc",
+  "business_name": "Saguaro Valley Plumbing LLC",
+  "category": "plumbing",
+  "city": "SAHUARITA",
+  "state": "AZ",
+  "phone": "(602) 419-7638",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Brian",
+  "roc_number": "360291",
+  "license_class": "CR-37",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-24T19:27:42+00:00",
+  "updated_at": "2026-12-24T19:27:42+00:00",
+  "history": [
+    {
+      "at": "2026-12-24T19:27:42+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}
