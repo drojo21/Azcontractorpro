@@ -12,7 +12,7 @@
   "roc_number": "360041",
   "license_class": "CR-39",
   "maps": {},
-  "status": "new",
+  "status": "call_list",
   "needs_daniel": "",
   "site": {
     "kind": "",
@@ -26,12 +26,22 @@
   "live_at": "",
   "marketing_pitched_at": "",
   "created_at": "2026-12-25T19:14:49+00:00",
-  "updated_at": "2026-12-25T19:14:49+00:00",
+  "updated_at": "2026-12-25T20:42:28+00:00",
   "history": [
     {
       "at": "2026-12-25T19:14:49+00:00",
       "by": "crm.py",
       "note": "imported from data/buildable-tucson.csv"
+    },
+    {
+      "at": "2026-12-25T20:42:28+00:00",
+      "by": "claude",
+      "note": "set status=call_list"
+    },
+    {
+      "at": "2026-12-25T20:42:28+00:00",
+      "by": "claude",
+      "note": "autopilot 2026-12-25: web search (name+city, directories, Facebook) found no business-published email"
     }
   ]
 }
