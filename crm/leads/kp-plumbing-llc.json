@@ -1,0 +1,37 @@
+{
+  "id": "kp-plumbing-llc",
+  "source": "roc",
+  "business_name": "K&P Plumbing LLC",
+  "category": "plumbing",
+  "city": "TUCSON",
+  "state": "AZ",
+  "phone": "(520) 591-7707",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Russell",
+  "roc_number": "359992",
+  "license_class": "CR-37",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-25T19:14:49+00:00",
+  "updated_at": "2026-12-25T19:14:49+00:00",
+  "history": [
+    {
+      "at": "2026-12-25T19:14:49+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "tucson-affordable-landscaping-removal-services-llc",
+  "source": "roc",
+  "business_name": "Tucson Affordable Landscaping & Removal Services LLC",
+  "category": "landscaping",
+  "city": "TUCSON",
+  "state": "AZ",
+  "phone": "(520) 254-7089",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Miko",
+  "roc_number": "360086",
+  "license_class": "CR-21",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-25T19:14:49+00:00",
+  "updated_at": "2026-12-25T19:14:49+00:00",
+  "history": [
+    {
+      "at": "2026-12-25T19:14:49+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}
