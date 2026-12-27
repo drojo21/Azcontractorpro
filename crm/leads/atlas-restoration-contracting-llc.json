@@ -1,0 +1,37 @@
+{
+  "id": "atlas-restoration-contracting-llc",
+  "source": "roc",
+  "business_name": "Atlas Restoration & Contracting LLC",
+  "category": "general",
+  "city": "TUCSON",
+  "state": "AZ",
+  "phone": "(520) 313-4646",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Eligio",
+  "roc_number": "359384",
+  "license_class": "KB-1",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-27T18:24:41+00:00",
+  "updated_at": "2026-12-27T18:24:41+00:00",
+  "history": [
+    {
+      "at": "2026-12-27T18:24:41+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}
