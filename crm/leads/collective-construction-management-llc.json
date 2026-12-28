@@ -1,0 +1,37 @@
+{
+  "id": "collective-construction-management-llc",
+  "source": "roc",
+  "business_name": "COLLECTIVE CONSTRUCTION MANAGEMENT LLC",
+  "category": "general",
+  "city": "Tucson",
+  "state": "AZ",
+  "phone": "(520) 591-9186",
+  "email": "",
+  "email_source": "",
+  "owner_first_name": "Cyra",
+  "roc_number": "359241",
+  "license_class": "KB-1",
+  "maps": {},
+  "status": "new",
+  "needs_daniel": "",
+  "site": {
+    "kind": "",
+    "url": "",
+    "built_at": ""
+  },
+  "touches": [],
+  "thread_id": "",
+  "pending_draft_id": "",
+  "paid": {},
+  "live_at": "",
+  "marketing_pitched_at": "",
+  "created_at": "2026-12-28T23:17:09+00:00",
+  "updated_at": "2026-12-28T23:17:09+00:00",
+  "history": [
+    {
+      "at": "2026-12-28T23:17:09+00:00",
+      "by": "crm.py",
+      "note": "imported from data/buildable-tucson.csv"
+    }
+  ]
+}
