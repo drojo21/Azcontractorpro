@@ -1,0 +1,139 @@
+{
+  "business_name": "Rr Constructions LLC",
+  "city": "Oro Valley",
+  "client_id": "rr-constructions-llc",
+  "deploy": {
+    "claim_link_sent_at": "",
+    "claimed_at": "",
+    "custom_domain": "",
+    "demo": true,
+    "demo_contact": {
+      "email": "",
+      "lead_id": "rr-constructions-llc",
+      "name": "",
+      "phone": "(956) 570-4354"
+    },
+    "demo_requested_at": "2026-12-19T21:48:56+00:00",
+    "demo_source": "ROC active list + enrichment (361892)",
+    "last_built_at": "",
+    "last_tier_built": "",
+    "netlify_site_id": "",
+    "netlify_url": "",
+    "repo": ""
+  },
+  "email": "",
+  "emergency_service": false,
+  "facebook_url": "",
+  "faqs": [
+    {
+      "a": "Yes. Rr Constructions LLC holds Arizona ROC license #361892, a CR-10 classification, and carries liability insurance. You can verify it at azroc.gov.",
+      "q": "Is Rr Constructions LLC licensed and insured?"
+    },
+    {
+      "a": "We serve Oro Valley and the surrounding communities.",
+      "q": "What areas do you serve?"
+    },
+    {
+      "a": "No. Estimates are free and done on site, and you get the scope and price in writing before anyone starts work. Call (956) 570-4354 to schedule.",
+      "q": "Do you charge for estimates?"
+    },
+    {
+      "a": "We handle drywall installation, texture matching, drywall repair, ceilings.",
+      "q": "What sheetrock services do you offer?"
+    },
+    {
+      "a": "It depends on scope, but you get a schedule in writing with the estimate — including what happens if weather or inspections move a date.",
+      "q": "How long does a typical project take?"
+    },
+    {
+      "a": "Search ROC #361892 at azroc.gov. It takes about thirty seconds and shows license status, classification, and any complaint history.",
+      "q": "How do I verify your contractor license?"
+    }
+  ],
+  "hero_subhead": "Licensed sheetrock work in Oro Valley — free written estimates, and the same crew from first day to final walkthrough.",
+  "hours": "Mo-Fr 07:00-17:00, Sa 08:00-14:00",
+  "integrations": {
+    "facebook_page_id": "",
+    "gallery_endpoint": "https://script.google.com/macros/s/AKfycbyI32MuHF9ouyyhQ1qlfqQatEIgECCWbZbPxCGFXc9Whvs6oNwfw-T1NCtwOfz7jFJxng/exec",
+    "google_place_id": "",
+    "lead_endpoint": "https://script.google.com/macros/s/AKfycbyI32MuHF9ouyyhQ1qlfqQatEIgECCWbZbPxCGFXc9Whvs6oNwfw-T1NCtwOfz7jFJxng/exec",
+    "notification_email": "",
+    "portal_url": ""
+  },
+  "license_class": "CR-10",
+  "license_class_description": "Drywall",
+  "marketing": {
+    "fb_interests": [
+      "Home improvement",
+      "Home renovation",
+      "Home remodeling"
+    ],
+    "gbp_primary_category": "Drywall Contractor",
+    "gbp_secondary_category": "Drywall Installation Service"
+  },
+  "owner": "Ricardo",
+  "owner_first_name": "Ricardo",
+  "payment_plans": "",
+  "phone": "(956) 570-4354",
+  "reviews": [],
+  "roc_number": "361892",
+  "roc_status": "Active",
+  "roc_verified": {
+    "also_holds": [],
+    "expiration_date": "2027-10-31",
+    "snapshot_date": "2026-09-08",
+    "source": "azroc posting list",
+    "verified_at": "2026-12-19T21:48:56+00:00"
+  },
+  "schema_version": "1.0",
+  "service_area": [
+    "Oro Valley"
+  ],
+  "services": [
+    {
+      "name": "Drywall Installation",
+      "slug": "drywall-installation",
+      "summary": "Hang, tape, and finish for new construction and additions."
+    },
+    {
+      "name": "Texture Matching",
+      "slug": "texture-matching",
+      "summary": "Repairs blended into existing knockdown, orange peel, or smooth finishes."
+    },
+    {
+      "name": "Drywall Repair",
+      "slug": "drywall-repair",
+      "summary": "Water, impact, and settlement damage patched so the seam disappears."
+    },
+    {
+      "name": "Ceilings",
+      "slug": "ceilings",
+      "summary": "Popcorn removal and new ceiling finishes with the room fully masked."
+    }
+  ],
+  "short_name": "Rr Constructions",
+  "site_url": "",
+  "state": "AZ",
+  "tagline": "Smooth Walls. Clean Job Sites.",
+  "target_customer": "both",
+  "theme": {
+    "accent": "#0ea5e9",
+    "accent_dark": "#0b87bf",
+    "body_font": "Source Sans 3",
+    "display_font": "Inter",
+    "google_fonts": "Inter:wght@400;500;700|Source+Sans+3:wght@400;600",
+    "primary": "#525252",
+    "primary_dark": "#404040",
+    "primary_light": "#717171"
+  },
+  "tier": "lite",
+  "trade": "sheetrock",
+  "trade_confidence": "high",
+  "why_us": [
+    "Licensed, bonded, and insured — ROC #361892, verifiable at azroc.gov in about thirty seconds",
+    "Free on-site estimates, written before any work starts",
+    "The same crew from the first day to the final walkthrough"
+  ],
+  "years_in_business": null,
+  "zip": "85737"
+}

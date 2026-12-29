@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#16181C">
+<title>Call list — AZ Contractor Pro</title>
+<style>
+  :root{
+    --ink:#16181C; --line:#D8DBE0; --muted:#5C6068; --bg:#EEF0F3; --card:#FFFFFF;
+    --amber:#F2A900; --amber-soft:#FFF3D6; --ok:#1B7F4B; --ok-soft:#E3F3EA; --bad:#B3261E; --bad-soft:#FBE7E6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+       -webkit-text-size-adjust:100%}
+  header{background:var(--ink);color:#fff;padding:14px 16px}
+  .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--amber);font-weight:700}
+  header h1{font-size:19px;margin:2px 0 8px}
+  .counts{display:flex;gap:14px;font-size:13px;color:#C9CDD4;flex-wrap:wrap}
+  .counts b{color:#fff;font-size:15px}
+  .filters{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
+  .filters button{flex:none;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:20px;
+                  border:1px solid #3A3F47;background:transparent;color:#fff;cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+  main{max-width:640px;margin:0 auto;padding:14px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+  .card.hot{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber) inset}
+  .card.done{opacity:.6}
+  .biz{font-size:17px;font-weight:700;margin:0;line-height:1.25}
+  .who{color:var(--muted);font-size:14px;margin:2px 0 8px}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;background:#F2F3F5;color:var(--muted)}
+  .pill.hot{background:var(--amber);color:var(--ink)}
+  .pill.demo{background:var(--ok-soft);color:var(--ok)}
+  .pill.nodemo{background:var(--amber-soft);color:#6B4A00}
+  .pill.logged{background:var(--ink);color:#fff}
+  .act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .act a,.act button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;
+       font:inherit;font-weight:700;border-radius:10px;text-decoration:none;border:0;cursor:pointer}
+  .call{background:var(--ink);color:#fff}
+  .text{background:var(--amber);color:var(--ink)}
+  .demo-link{display:block;font-size:14px;margin:10px 0 0;color:var(--ink);word-break:break-all}
+  details{margin-top:10px}
+  summary{font-size:14px;font-weight:700;cursor:pointer;color:var(--muted);padding:6px 0}
+  .script{background:#F7F8FA;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:6px}
+  .script p{margin:0 0 8px}
+  .outcomes{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
+  .outcomes button{font:inherit;font-size:14px;font-weight:600;min-height:44px;border-radius:8px;
+       border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .outcomes button.good{border-color:var(--ok);color:var(--ok)}
+  .outcomes button.stop{border-color:#E4B5B1;color:var(--bad)}
+  .outcomes button:disabled{opacity:.5}
+  input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;width:100%;
+        background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--amber);outline-offset:-1px}
+  .notes{font-size:13px;color:var(--muted);margin:6px 0 0;padding-left:18px}
+  .msg{padding:11px 13px;border-radius:8px;font-size:14px;margin-bottom:12px}
+  .msg.bad{background:var(--bad-soft);color:#7A1C16}
+  .msg.ok{background:var(--ok-soft);color:#0F5031}
+  .btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;
+       background:var(--amber);color:var(--ink);width:100%;margin-top:10px}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px}
+  .hide{display:none}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;
+         padding:10px 16px;border-radius:20px;font-size:14px;font-weight:600;z-index:9;max-width:90vw}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">AZ Contractor Pro</div>
+  <h1>Call list</h1>
+  <div class="counts" id="counts"></div>
+  <div class="filters hide" id="filters" role="group" aria-label="Filter">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="hot" aria-pressed="false">Hot</button>
+    <button data-f="demo" aria-pressed="false">Demo ready</button>
+    <button data-f="fresh" aria-pressed="false">Not tried</button>
+  </div>
+</header>
+
+<main>
+  <div id="gate" class="card hide">
+    <p style="margin:0 0 4px;font-weight:700">Admin key</p>
+    <p style="margin:0 0 10px;color:var(--muted);font-size:14px">The same key as the intake console. It stays on this phone.</p>
+    <input type="password" id="key" autocomplete="current-password" aria-label="Admin key">
+    <button class="btn" id="unlock">Open call list</button>
+    <div id="gateMsg"></div>
+  </div>
+  <div id="status"></div>
+  <div id="list"></div>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k){ try { return localStorage.getItem(k) || sessionStorage.getItem(k) || ""; } catch { return ""; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch {} },
+  del(k){ try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch {} },
+};
+let KEY = store.get("acp_builder_key");
+let SHEET = null, PENDING = [], FILTER = "all";
+const loggedNow = {};   // lead id -> outcome logged this session
+
+const OUTCOMES = [
+  ["no_answer","No answer",""], ["voicemail","Left voicemail",""],
+  ["texted","Texted demo",""], ["call_back","Call back later",""],
+  ["interested","Interested","good"], ["got_email","Got their email","good"],
+  ["not_interested","Not interested","stop"], ["wrong_number","Wrong number","stop"],
+];
+const LABEL = Object.fromEntries(OUTCOMES.map(o => [o[0], o[1]]));
+
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function e164(p){ const d = String(p).replace(/\D/g,""); return d.length === 10 ? "+1"+d : (d.length === 11 && d[0]==="1" ? "+"+d : d); }
+function nice(name){
+  const n = String(name).replace(/\b(LLC|L\.L\.C\.|INC|CORP|CO)\b\.?/gi,"").replace(/[,.\s]+$/,"").trim();
+  if (n !== n.toUpperCase()) return n;                       // already mixed case: leave it
+  return n.split(/\s+/).map(w => w.length <= 3 && /^[A-Z0-9&-]+$/.test(w) && !/^(AND|THE|OF)$/.test(w) ? w
+    : w.charAt(0) + w.slice(1).toLowerCase()).join(" ");
+}
+function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
+
+function smsBody(l){
+  const hi = l.first_name ? `Hi ${l.first_name}` : "Hi";
+  const me = SHEET.from_name ? SHEET.from_name.split(" ")[0] : "Daniel";
+  const biz = nice(l.business);
+  if (l.hot) return `${hi}, it's ${me} with AZ Contractor Pro. Here's the link to keep your ${biz} website — first and last month ($50) to start, then $25/mo, cancel anytime: ${l.checkout_url}`;
+  if (l.demo_url) return `${hi}, this is ${me} with AZ Contractor Pro in Tucson. Congrats on the new ROC license! I built ${biz} a free website, take a look: ${l.demo_url}  If you like it, it's $25/mo to keep, and I'll put it on your own domain. No pressure — reply no and I won't bug you.`;
+  return `${hi}, this is ${me} with AZ Contractor Pro in Tucson. Congrats on the new ROC license! I'd like to build ${biz} a free website you can look at before paying anything. Want me to send it over? Reply no and I won't bug you.`;
+}
+
+function script(l){
+  const me = SHEET.from_name ? SHEET.from_name.split(" ")[0] : "Daniel";
+  return `<p>"Hi${l.first_name ? ", is this "+esc(l.first_name) : ""}? This is ${esc(me)}, I build websites for contractors here in Tucson. Saw you just got your ROC license for ${esc(nice(l.business))}, congrats."</p>
+  <p>${l.demo_url ? `"I went ahead and built you a website already, free to look at. Can I text you the link?"` : `"I'd like to build you a free website, you see it before paying anything. What's the best email or number to send it to?"`}</p>
+  <p>"If you like it, it's $25 a month, first and last month to start, cancel anytime. I put it on your own domain and change anything you want."</p>
+  <p>"Once it's up, I can also run your Facebook, Instagram and Google listing so the phone rings."</p>
+  <p style="margin:0;color:var(--muted)">Get an email → tap <b>Got their email</b>, the system sends the demo and follows up for you.</p>`;
+}
+
+function card(l){
+  const logged = loggedNow[l.id] || (PENDING.find(p => p.lead_id === l.id) || {}).outcome;
+  const tel = e164(l.phone);
+  const pills = [
+    l.hot ? `<span class="pill hot">Hot</span>` : "",
+    l.demo_url ? `<span class="pill demo">Demo ready</span>` : `<span class="pill nodemo">Demo not built yet</span>`,
+    l.attempts ? `<span class="pill">${l.attempts} tr${l.attempts === 1 ? "y" : "ies"}${l.last_outcome ? " · last: "+esc(LABEL[l.last_outcome]||l.last_outcome) : ""}</span>` : `<span class="pill">Not tried</span>`,
+    logged ? `<span class="pill logged">Logged: ${esc(LABEL[logged]||logged)}</span>` : "",
+  ].join("");
+  return `<article class="card${l.hot ? " hot" : ""}${loggedNow[l.id] ? " done" : ""}" id="c-${esc(l.id)}">
+    <h2 class="biz">${esc(nice(l.business))}</h2>
+    <p class="who">${esc(l.first_name || "Owner")} · ${esc(l.trade)}${l.city ? " · "+esc(l.city) : ""}${l.roc ? " · ROC "+esc(l.roc) : ""}</p>
+    <div class="badges">${pills}</div>
+    <div class="act">
+      <a class="call" href="tel:${esc(tel)}">Call <span style="font-weight:500;font-size:14px">${esc(l.phone)}</span></a>
+      <a class="text" href="sms:${esc(tel)}?&body=${encodeURIComponent(smsBody(l))}">${l.hot ? "Text pay link" : (l.demo_url ? "Text demo" : "Text intro")}</a>
+    </div>
+    ${l.demo_url ? `<a class="demo-link" href="${esc(l.demo_url)}" target="_blank" rel="noopener">Open their demo ↗</a>` : ""}
+    ${l.notes && l.notes.length ? `<ul class="notes">${l.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
+    <details><summary>What to say</summary><div class="script">${script(l)}</div></details>
+    <div class="outcomes">${OUTCOMES.map(o => `<button class="${o[2]}" data-id="${esc(l.id)}" data-o="${o[0]}">${o[1]}</button>`).join("")}</div>
+    <div style="margin-top:8px"><input id="n-${esc(l.id)}" placeholder="Note (optional)" aria-label="Note for ${esc(nice(l.business))}"></div>
+  </article>`;
+}
+
+function render(){
+  const leads = SHEET.leads || [];
+  const shown = leads.filter(l => FILTER === "all" || (FILTER === "hot" && l.hot) || (FILTER === "demo" && l.demo_url) || (FILTER === "fresh" && !l.attempts));
+  shown.sort((a,b) => (!!loggedNow[a.id]) - (!!loggedNow[b.id]));
+  $("counts").innerHTML = `<span><b>${leads.length}</b> to call</span><span><b>${leads.filter(l=>l.hot).length}</b> hot</span>
+    <span><b>${leads.filter(l=>l.demo_url).length}</b> demo ready</span><span><b>${Object.keys(loggedNow).length}</b> logged today</span>`;
+  $("filters").classList.remove("hide");
+  $("list").innerHTML = shown.length ? shown.map(card).join("") : `<div class="empty">Nothing here. ${FILTER === "all" ? "The call list is empty." : "Try another filter."}</div>`;
+  const g = SHEET.generated_at ? new Date(SHEET.generated_at) : null;
+  $("foot").textContent = g ? `List updated ${g.toLocaleString()}. What you log is applied on the next autopilot run.` : "";
+}
+
+async function api(method, body){
+  const r = await fetch("/api/calls", { method, headers: { "Content-Type":"application/json", "x-builder-key": KEY }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 401) { lock("That key was rejected."); throw new Error("unauthorised"); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || ("HTTP " + r.status));
+  return d;
+}
+
+function lock(msg){
+  KEY = ""; store.del("acp_builder_key");
+  $("gate").classList.remove("hide"); $("list").innerHTML = ""; $("filters").classList.add("hide");
+  $("gateMsg").innerHTML = msg ? `<div class="msg bad" style="margin-top:10px">${esc(msg)}</div>` : "";
+}
+
+async function load(){
+  $("status").innerHTML = `<div class="msg ok">Loading the call list…</div>`;
+  try {
+    const d = await api("GET");
+    SHEET = d.sheet || { leads: [] }; PENDING = d.pending || [];
+    $("status").innerHTML = ""; $("gate").classList.add("hide");
+    render();
+  } catch (e) {
+    if (e.message !== "unauthorised") $("status").innerHTML = `<div class="msg bad">Couldn't load the list: ${esc(e.message)}</div>`;
+  }
+}
+
+$("list").addEventListener("click", async (ev) => {
+  const b = ev.target.closest("button[data-o]"); if (!b) return;
+  const id = b.dataset.id, outcome = b.dataset.o;
+  const note = ($("n-"+id) || {}).value || "";
+  let email = "";
+  if (outcome === "got_email") {
+    email = (prompt("Their email address:") || "").trim();
+    if (!email) return;
+  }
+  const btns = b.parentElement.querySelectorAll("button"); btns.forEach(x => x.disabled = true);
+  try {
+    await api("POST", { lead_id: id, outcome, email, note });
+    loggedNow[id] = outcome;
+    toast(`Logged: ${LABEL[outcome]}`);
+    render();
+  } catch (e) {
+    if (e.message !== "unauthorised") toast("Didn't save: " + e.message);
+    btns.forEach(x => x.disabled = false);
+  }
+});
+
+$("filters").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button[data-f]"); if (!b) return;
+  FILTER = b.dataset.f;
+  document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  render();
+});
+
+$("unlock").addEventListener("click", () => {
+  const v = $("key").value.trim(); if (!v) return;
+  KEY = v; store.set("acp_builder_key", v); $("key").value = ""; $("gateMsg").innerHTML = "";
+  load();
+});
+$("key").addEventListener("keydown", (e) => { if (e.key === "Enter") $("unlock").click(); });
+
+if (KEY) load(); else lock("");
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+  "business_name": "Southwest Home Repair INC.",
+  "city": "Tucson",
+  "client_id": "southwest-home-repair-inc",
+  "deploy": {
+    "claim_link_sent_at": "",
+    "claimed_at": "",
+    "custom_domain": "",
+    "demo": true,
+    "demo_contact": {
+      "email": "",
+      "lead_id": "southwest-home-repair-inc",
+      "name": "",
+      "phone": "(520) 633-1540"
+    },
+    "demo_requested_at": "2026-12-19T21:48:57+00:00",
+    "demo_source": "ROC active list + enrichment (361840)",
+    "last_built_at": "",
+    "last_tier_built": "",
+    "netlify_site_id": "",
+    "netlify_url": "",
+    "repo": ""
+  },
+  "email": "",
+  "emergency_service": false,
+  "facebook_url": "",
+  "faqs": [
+    {
+      "a": "Yes. Southwest Home Repair INC. holds Arizona ROC license #361840, a CR-11 classification, and carries liability insurance. You can verify it at azroc.gov.",
+      "q": "Is Southwest Home Repair INC. licensed and insured?"
+    },
+    {
+      "a": "We serve Tucson and the surrounding communities.",
+      "q": "What areas do you serve?"
+    },
+    {
+      "a": "No. Estimates are free and done on site, and you get the scope and price in writing before anyone starts work. Call (520) 633-1540 to schedule.",
+      "q": "Do you charge for estimates?"
+    },
+    {
+      "a": "We handle drain & sewer cleaning, water heaters, repiping, leak detection & repair.",
+      "q": "What plumbing services do you offer?"
+    },
+    {
+      "a": "It depends on scope, but you get a schedule in writing with the estimate — including what happens if weather or inspections move a date.",
+      "q": "How long does a typical project take?"
+    },
+    {
+      "a": "Search ROC #361840 at azroc.gov. It takes about thirty seconds and shows license status, classification, and any complaint history.",
+      "q": "How do I verify your contractor license?"
+    }
+  ],
+  "hero_subhead": "Licensed plumbing work in Tucson — free written estimates, and the same crew from first day to final walkthrough.",
+  "hours": "Mo-Fr 07:00-17:00, Sa 08:00-14:00",
+  "integrations": {
+    "facebook_page_id": "",
+    "gallery_endpoint": "https://script.google.com/macros/s/AKfycbyI32MuHF9ouyyhQ1qlfqQatEIgECCWbZbPxCGFXc9Whvs6oNwfw-T1NCtwOfz7jFJxng/exec",
+    "google_place_id": "",
+    "lead_endpoint": "https://script.google.com/macros/s/AKfycbyI32MuHF9ouyyhQ1qlfqQatEIgECCWbZbPxCGFXc9Whvs6oNwfw-T1NCtwOfz7jFJxng/exec",
+    "notification_email": "",
+    "portal_url": ""
+  },
+  "license_class": "CR-11",
+  "license_class_description": "Electrical",
+  "marketing": {
+    "fb_interests": [
+      "Home improvement",
+      "Home renovation",
+      "DIY home projects"
+    ],
+    "gbp_primary_category": "Plumber",
+    "gbp_secondary_category": "Drain Cleaning Service"
+  },
+  "owner": "Joshua",
+  "owner_first_name": "Joshua",
+  "payment_plans": "",
+  "phone": "(520) 633-1540",
+  "reviews": [],
+  "roc_number": "361840",
+  "roc_status": "Active",
+  "roc_verified": {
+    "also_holds": [],
+    "expiration_date": "2027-10-31",
+    "snapshot_date": "2026-09-08",
+    "source": "azroc posting list",
+    "verified_at": "2026-12-19T21:48:57+00:00"
+  },
+  "schema_version": "1.0",
+  "service_area": [
+    "Tucson"
+  ],
+  "services": [
+    {
+      "name": "Drain & Sewer Cleaning",
+      "slug": "drain-cleaning",
+      "summary": "Camera-inspected drain clearing that finds the cause instead of just moving the clog."
+    },
+    {
+      "name": "Water Heaters",
+      "slug": "water-heaters",
+      "summary": "Tank and tankless water heater replacement, repair, and code-compliant installation."
+    },
+    {
+      "name": "Repiping",
+      "slug": "repiping",
+      "summary": "Whole-house repipes in PEX or copper, with drywall patching coordinated up front."
+    },
+    {
+      "name": "Leak Detection & Repair",
+      "slug": "leak-repair",
+      "summary": "Slab, wall, and supply-line leaks located and repaired before they become damage."
+    }
+  ],
+  "short_name": "Southwest Home Repair",
+  "site_url": "",
+  "state": "AZ",
+  "tagline": "Fast Fixes. Fair Prices. Licensed Pros.",
+  "target_customer": "both",
+  "theme": {
+    "accent": "#22c55e",
+    "accent_dark": "#1ca24d",
+    "body_font": "DM Sans",
+    "display_font": "Outfit",
+    "google_fonts": "Outfit:wght@400;600;700|DM+Sans:wght@400;500",
+    "primary": "#0369a1",
+    "primary_dark": "#02527e",
+    "primary_light": "#3084b2"
+  },
+  "tier": "lite",
+  "trade": "plumbing",
+  "trade_confidence": "high",
+  "why_us": [
+    "Licensed, bonded, and insured — ROC #361840, verifiable at azroc.gov in about thirty seconds",
+    "Free on-site estimates, written before any work starts",
+    "The same crew from the first day to the final walkthrough"
+  ],
+  "years_in_business": null,
+  "zip": "85718"
+}

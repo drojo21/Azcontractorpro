@@ -1,0 +1,140 @@
+{
+  "business_name": "Xtreme Roofing LLC",
+  "city": "Tucson",
+  "client_id": "xtreme-roofing-llc",
+  "deploy": {
+    "claim_link_sent_at": "",
+    "claimed_at": "",
+    "custom_domain": "",
+    "demo": true,
+    "demo_contact": {
+      "email": "",
+      "lead_id": "xtreme-roofing-llc",
+      "name": "",
+      "phone": "(520) 332-3997"
+    },
+    "demo_requested_at": "2026-12-19T21:49:01+00:00",
+    "demo_source": "ROC active list + enrichment (361789)",
+    "last_built_at": "",
+    "last_tier_built": "",
+    "netlify_site_id": "",
+    "netlify_url": "",
+    "repo": ""
+  },
+  "email": "",
+  "emergency_service": false,
+  "facebook_url": "",
+  "faqs": [
+    {
+      "a": "Yes. Xtreme Roofing LLC holds Arizona ROC license #361789, a CR-42 classification, and carries liability insurance. You can verify it at azroc.gov.",
+      "q": "Is Xtreme Roofing LLC licensed and insured?"
+    },
+    {
+      "a": "We serve Tucson and the surrounding communities.",
+      "q": "What areas do you serve?"
+    },
+    {
+      "a": "No. Estimates are free and done on site, and you get the scope and price in writing before anyone starts work. Call (520) 332-3997 to schedule.",
+      "q": "Do you charge for estimates?"
+    },
+    {
+      "a": "We handle roof replacement, roof repair, foam & coatings, tile roof repair.",
+      "q": "What roofing services do you offer?"
+    },
+    {
+      "a": "It depends on scope, but you get a schedule in writing with the estimate — including what happens if weather or inspections move a date.",
+      "q": "How long does a typical project take?"
+    },
+    {
+      "a": "Search ROC #361789 at azroc.gov. It takes about thirty seconds and shows license status, classification, and any complaint history.",
+      "q": "How do I verify your contractor license?"
+    }
+  ],
+  "hero_subhead": "Licensed roofing work in Tucson — free written estimates, and the same crew from first day to final walkthrough.",
+  "hours": "Mo-Fr 07:00-17:00, Sa 08:00-14:00",
+  "integrations": {
+    "facebook_page_id": "",
+    "gallery_endpoint": "https://script.google.com/macros/s/AKfycbyI32MuHF9ouyyhQ1qlfqQatEIgECCWbZbPxCGFXc9Whvs6oNwfw-T1NCtwOfz7jFJxng/exec",
+    "google_place_id": "",
+    "lead_endpoint": "https://script.google.com/macros/s/AKfycbyI32MuHF9ouyyhQ1qlfqQatEIgECCWbZbPxCGFXc9Whvs6oNwfw-T1NCtwOfz7jFJxng/exec",
+    "notification_email": "",
+    "portal_url": ""
+  },
+  "license_class": "CR-42",
+  "license_class_description": "Roofing",
+  "marketing": {
+    "fb_interests": [
+      "Home improvement",
+      "Home insurance",
+      "Real estate",
+      "Home renovation"
+    ],
+    "gbp_primary_category": "Roofing Contractor",
+    "gbp_secondary_category": "Roof Repair Service"
+  },
+  "owner": "Dayana",
+  "owner_first_name": "Dayana",
+  "payment_plans": "",
+  "phone": "(520) 332-3997",
+  "reviews": [],
+  "roc_number": "361789",
+  "roc_status": "Active",
+  "roc_verified": {
+    "also_holds": [],
+    "expiration_date": "2027-10-31",
+    "snapshot_date": "2026-09-08",
+    "source": "azroc posting list",
+    "verified_at": "2026-12-19T21:49:01+00:00"
+  },
+  "schema_version": "1.0",
+  "service_area": [
+    "Tucson"
+  ],
+  "services": [
+    {
+      "name": "Roof Replacement",
+      "slug": "roof-replacement",
+      "summary": "Full tear-off and replacement with underlayment and flashing done to manufacturer spec."
+    },
+    {
+      "name": "Roof Repair",
+      "slug": "roof-repair",
+      "summary": "Leak tracing and targeted repair, with photos of the actual failure point."
+    },
+    {
+      "name": "Foam & Coatings",
+      "slug": "foam-coatings",
+      "summary": "Spray foam and elastomeric coating systems for flat and low-slope roofs."
+    },
+    {
+      "name": "Tile Roof Repair",
+      "slug": "tile-repair",
+      "summary": "Broken tile replacement and underlayment renewal without redoing the whole roof."
+    }
+  ],
+  "short_name": "Xtreme Roofing",
+  "site_url": "",
+  "state": "AZ",
+  "tagline": "Your Roof. Our Reputation. Done Right.",
+  "target_customer": "both",
+  "theme": {
+    "accent": "#f59e0b",
+    "accent_dark": "#c98209",
+    "body_font": "Lato",
+    "display_font": "Oswald",
+    "google_fonts": "Oswald:wght@400;500;700|Lato:wght@400;700",
+    "primary": "#991b1b",
+    "primary_dark": "#771515",
+    "primary_light": "#ab4444"
+  },
+  "tier": "lite",
+  "trade": "roofing",
+  "trade_confidence": "high",
+  "why_us": [
+    "Licensed, bonded, and insured — ROC #361789, verifiable at azroc.gov in about thirty seconds",
+    "Free on-site estimates, written before any work starts",
+    "The same crew from the first day to the final walkthrough"
+  ],
+  "years_in_business": null,
+  "zip": "85706"
+}

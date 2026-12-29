@@ -182,6 +182,10 @@ def main():
     if not row:
         row = find_enrichment_by_name(lic["business_name"])
     if row:
+        # The roster shouts ("MARANA"); the page copy shouldn't.
+        for k in ("city", "mailingcity", "businesscity", "addresscity"):
+            if isinstance(row.get(k), str) and row[k].isupper():
+                row[k] = row[k].title()
         client = acp.from_roc_row(row)
         for k in ("client_id", "owner_first_name", "trade", "trade_confidence"):
             if row.get(k):
@@ -196,7 +200,8 @@ def main():
             "PHONE": phone,
             "EMAIL": email,
             # The registrar's own address beats a guess from the city name.
-            "CITY": lic["city"] or city,
+            # The roster shouts ("MARANA"); the page copy shouldn't.
+            "CITY": (lic["city"] or city).title() if (lic["city"] or city).isupper() else (lic["city"] or city),
             "STATE": lic["state"] or "AZ",
             "ZIP": lic["zip"] or CITY_ZIP.get(city.lower(), "85701"),
             "TRADE": trade,

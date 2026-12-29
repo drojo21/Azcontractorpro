@@ -15,9 +15,10 @@
   "status": "call_list",
   "needs_daniel": "",
   "site": {
-    "kind": "",
+    "kind": "roc",
     "url": "",
-    "built_at": ""
+    "built_at": "",
+    "client_id": "rr-constructions-llc"
   },
   "touches": [],
   "thread_id": "",
@@ -26,7 +27,7 @@
   "live_at": "",
   "marketing_pitched_at": "",
   "created_at": "2026-12-19T17:29:51+00:00",
-  "updated_at": "2026-12-19T17:47:51+00:00",
+  "updated_at": "2026-12-19T21:47:35+00:00",
   "history": [
     {
       "at": "2026-12-19T17:29:51+00:00",
@@ -37,6 +38,11 @@
       "at": "2026-12-19T17:47:51+00:00",
       "by": "claude",
       "note": "set status=call_list"
+    },
+    {
+      "at": "2026-12-19T21:47:35+00:00",
+      "by": "claude",
+      "note": "call-list demo requested: clients/rr-constructions-llc/"
     }
   ]
 }

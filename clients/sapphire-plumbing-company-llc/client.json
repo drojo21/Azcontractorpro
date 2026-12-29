@@ -1,0 +1,140 @@
+{
+  "business_name": "Sapphire Plumbing Company LLC",
+  "city": "Tucson",
+  "client_id": "sapphire-plumbing-company-llc",
+  "deploy": {
+    "claim_link_sent_at": "",
+    "claimed_at": "",
+    "custom_domain": "",
+    "demo": true,
+    "demo_contact": {
+      "email": "",
+      "lead_id": "sapphire-plumbing-company-llc",
+      "name": "",
+      "phone": "(520) 369-8892"
+    },
+    "demo_requested_at": "2026-12-19T21:48:57+00:00",
+    "demo_source": "ROC active list + enrichment (361896)",
+    "last_built_at": "",
+    "last_tier_built": "",
+    "netlify_site_id": "",
+    "netlify_url": "",
+    "repo": ""
+  },
+  "email": "",
+  "emergency_service": false,
+  "facebook_url": "",
+  "faqs": [
+    {
+      "a": "Yes. Sapphire Plumbing Company LLC holds Arizona ROC license #361896, a R-37R classification, and carries liability insurance. You can verify it at azroc.gov.",
+      "q": "Is Sapphire Plumbing Company LLC licensed and insured?"
+    },
+    {
+      "a": "We serve Tucson and the surrounding communities.",
+      "q": "What areas do you serve?"
+    },
+    {
+      "a": "No. Estimates are free and done on site, and you get the scope and price in writing before anyone starts work. Call (520) 369-8892 to schedule.",
+      "q": "Do you charge for estimates?"
+    },
+    {
+      "a": "We handle framing, custom cabinetry, trim & millwork, decks & pergolas.",
+      "q": "What carpentry services do you offer?"
+    },
+    {
+      "a": "It depends on scope, but you get a schedule in writing with the estimate — including what happens if weather or inspections move a date.",
+      "q": "How long does a typical project take?"
+    },
+    {
+      "a": "Search ROC #361896 at azroc.gov. It takes about thirty seconds and shows license status, classification, and any complaint history.",
+      "q": "How do I verify your contractor license?"
+    }
+  ],
+  "hero_subhead": "Licensed carpentry work in Tucson — free written estimates, and the same crew from first day to final walkthrough.",
+  "hours": "Mo-Fr 07:00-17:00, Sa 08:00-14:00",
+  "integrations": {
+    "facebook_page_id": "",
+    "gallery_endpoint": "https://script.google.com/macros/s/AKfycbyI32MuHF9ouyyhQ1qlfqQatEIgECCWbZbPxCGFXc9Whvs6oNwfw-T1NCtwOfz7jFJxng/exec",
+    "google_place_id": "",
+    "lead_endpoint": "https://script.google.com/macros/s/AKfycbyI32MuHF9ouyyhQ1qlfqQatEIgECCWbZbPxCGFXc9Whvs6oNwfw-T1NCtwOfz7jFJxng/exec",
+    "notification_email": "",
+    "portal_url": ""
+  },
+  "license_class": "R-37R",
+  "license_class_description": "Plumbing",
+  "marketing": {
+    "fb_interests": [
+      "Home improvement",
+      "Woodworking",
+      "Home renovation",
+      "Custom furniture"
+    ],
+    "gbp_primary_category": "Carpenter",
+    "gbp_secondary_category": "Cabinet Maker"
+  },
+  "owner": "Carlos",
+  "owner_first_name": "Carlos",
+  "payment_plans": "",
+  "phone": "(520) 369-8892",
+  "reviews": [],
+  "roc_number": "361896",
+  "roc_status": "Active",
+  "roc_verified": {
+    "also_holds": [],
+    "expiration_date": "2027-10-31",
+    "snapshot_date": "2026-09-08",
+    "source": "azroc posting list",
+    "verified_at": "2026-12-19T21:48:57+00:00"
+  },
+  "schema_version": "1.0",
+  "service_area": [
+    "Tucson"
+  ],
+  "services": [
+    {
+      "name": "Framing",
+      "slug": "framing",
+      "summary": "Structural framing for additions, remodels, and outbuildings, square and plumb."
+    },
+    {
+      "name": "Custom Cabinetry",
+      "slug": "custom-cabinetry",
+      "summary": "Built-to-fit cabinets and built-ins for spaces stock sizes don't cover."
+    },
+    {
+      "name": "Trim & Millwork",
+      "slug": "trim-millwork",
+      "summary": "Baseboard, casing, crown, and stair trim with tight, lasting joints."
+    },
+    {
+      "name": "Decks & Pergolas",
+      "slug": "decks-pergolas",
+      "summary": "Outdoor structures built and fastened for desert sun and monsoon wind."
+    }
+  ],
+  "short_name": "Sapphire Plumbing Company",
+  "site_url": "",
+  "state": "AZ",
+  "tagline": "Measured Twice. Built Once.",
+  "target_customer": "both",
+  "theme": {
+    "accent": "#ca8a04",
+    "accent_dark": "#a67103",
+    "body_font": "Lato",
+    "display_font": "Oswald",
+    "google_fonts": "Oswald:wght@400;500;700|Lato:wght@400;700",
+    "primary": "#713f12",
+    "primary_dark": "#58310e",
+    "primary_light": "#8b623d"
+  },
+  "tier": "lite",
+  "trade": "carpentry",
+  "trade_confidence": "high",
+  "why_us": [
+    "Licensed, bonded, and insured — ROC #361896, verifiable at azroc.gov in about thirty seconds",
+    "Free on-site estimates, written before any work starts",
+    "The same crew from the first day to the final walkthrough"
+  ],
+  "years_in_business": null,
+  "zip": "85746"
+}
